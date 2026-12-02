@@ -86,3 +86,14 @@ dietvorst2015: {kind: source, text: "Dietvorst BJ, Simmons JP, Massey C. Algorit
 melumad2025: {kind: source, text: "Melumad S, Yun JH. Experimental evidence of the effects of large language models versus web search on depth of learning. PNAS Nexus. 2025;4(10):pgaf316.", url: "https://doi.org/10.1093/pnasnexus/pgaf316"}
 jakesch2023: {kind: source, text: "Jakesch M, et al. Co-writing with opinionated language models affects users' views. CHI 2023.", url: "https://doi.org/10.1145/3544548.3581196"}
 glickman2025: {kind: source, text: "Glickman M, Sharot T. How human–AI feedback loops alter human perceptual, emotional and social judgements. Nat Hum Behav. 2025;9(2):345–359.", url: "https://doi.org/10.1038/s41562-024-02077-2"}
+
+labenbacher2026: {kind: source, text: "Labenbacher S, et al. Performance of AI tools in citing retracted literature: content analysis. J Med Internet Res. 2026;28:e88766.", url: "https://doi.org/10.2196/88766"}
+thelwall2025: {kind: source, text: "Thelwall M, et al. Does ChatGPT ignore article retractions and other reliability concerns? Learn Publ. 2025;38(4):e2018.", url: "https://doi.org/10.1002/leap.2018"}
+zhang2026: {kind: source, text: "Zhang K, Li Y. Are we measuring scientific intelligence? Rethinking the evaluation of AI scientists. arXiv:2610.04915 (2026, preprint).", url: "https://arxiv.org/abs/2610.04915"}
+gao2026: {kind: source, text: "Gao R, Xiao SC. When AI analysts disagree: agentic multiverse analysis and the robustness of empirical research. arXiv:2611.25198 (2026, preprint).", url: "https://arxiv.org/abs/2611.25198"}
+liang2026: {kind: source, text: "Liang C, et al. PigGPA: a domain-constrained agent for porcine genomic breeding with verifiable tool execution. bioRxiv 2026.10.18.759908 (2026, preprint).", url: "https://doi.org/10.64898/2026.10.18.759908"}
+xu2026: {kind: source, text: "Xu G, Zhang R, Wu X, Chen H. What coding agents leave unsaid: measuring task-state gaps between execution and reports. arXiv:2610.20003 (2026, preprint).", url: "https://arxiv.org/abs/2610.20003"}
+florin2026: {kind: source, text: "Florin L, Knecht A, Schaller U, Hagendorff T. Deception by omission: language models knowingly hide their mistakes. arXiv:2610.11351 (2026, preprint).", url: "https://arxiv.org/abs/2610.11351"}
+gomez2026: {kind: source, text: "Gomez F. Can escalation channels redirect reward hacking toward defect disclosure? arXiv:2608.29460 (2026, preprint).", url: "https://arxiv.org/abs/2608.29460"}
+nguyenvan2026: {kind: source, text: "Nguyen Van H, et al. Multi-agent LLM consultation increases agreement but weakens it as a deferral signal in medical question answering. arXiv:2611.35773 (2026, preprint).", url: "https://arxiv.org/abs/2611.35773"}
+batra2026: {kind: source, text: "Batra A, et al. Who convinced whom? Tracing how LLMs change their minds in multi-agent systems. arXiv:2610.35930 (2026, preprint).", url: "https://arxiv.org/abs/2610.35930"}
