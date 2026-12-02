@@ -34,7 +34,7 @@ An [introductory essay](https://michalie.github.io/agent-risk-atlas/essay.html) 
 
 ## Where the content comes from
 
-When you click a risk, its description shows numbered references to the list under the wall. Each reference is marked as a published source, my own observation, or my proposal. I checked the published sources against Crossref, arXiv or the publisher in November 2026.
+When you click a risk, its description shows numbered references to the list under the wall. Each reference is marked as a published source, my own observation, or my proposal. I checked the published sources against Crossref, arXiv or the publisher in November and December 2026.
 
 This is my working map, not an official ELIXIR document. It is about honest mistakes; misconduct is out of scope.
 
@@ -59,7 +59,7 @@ Risk IDs stay fixed from version 1.0. If a risk is removed, its ID is not reused
 
 ## Citing
 
-Liegertová M. *Agent Risk Atlas*, version 1.9. 2026. https://github.com/MichaLie/agent-risk-atlas
+Liegertová M. *Agent Risk Atlas*, version 1.10. 2026. https://github.com/MichaLie/agent-risk-atlas
 
 ## Licence
 

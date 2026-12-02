@@ -35,7 +35,7 @@
   type: A
   stage: search
   looks_like: "You ask for papers that support your result, and the agent finds them, even for an artefact."
-  refs: [obs-demo]
+  refs: [obs-demo, sharma2024]
   defences: [foragainst, brief]
   example: "Search as hard for papers that contradict my result as for ones that support it, and show me both, even if one side is empty."
 
@@ -241,7 +241,7 @@
   type: F
   stage: plan
   looks_like: "The agent's lean becomes your judgment: in one study, with leans set by the researchers, analysts followed the agent 86% of the time, where chance would give about 50%."
-  refs: [anthropic2026, grunde2026]
+  refs: [anthropic2026, grunde2026, jakesch2023, glickman2025]
   defences: [choose]
   example_from: choose
 - id: F2
@@ -257,7 +257,7 @@
   type: F
   stage: audit
   looks_like: "Professional prose and figures pass review because they read well."
-  refs: [obs-practice]
+  refs: [obs-practice, steyvers2025]
   defences: [predict]
   example: "Show me the key numbers before you show me any written summary."
 - id: F4
@@ -281,7 +281,7 @@
   type: F
   stage: plan
   looks_like: "Having learned to resist the agent's arguments, you also resist its evidence."
-  refs: [proposal]
+  refs: [proposal, dietvorst2015]
   defences: [choose]
   example: "When we disagree, show me the evidence (data or a quoted passage), and ask me what result would change my mind."
 - id: F7
@@ -307,7 +307,7 @@
   type: G
   stage: acquire
   looks_like: "You stop opening papers: the agent read the abstracts, you read the agent, and deep reading falls out of practice."
-  refs: [obs-practice]
+  refs: [obs-practice, melumad2025]
   defences: [keypapers]
   example_from: keypapers
 - id: G2

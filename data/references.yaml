@@ -1,6 +1,6 @@
 # Reference list. The build numbers these in order of first use, so never write numbers yourself.
 # kind: source (a published work; give url) · observation (the author's first-hand observation) · proposal (reasoned, not yet observed or measured)
-# Every source below was checked against Crossref, arXiv or the publisher's page on 7–23 Nov 2026.
+# Every source below was checked against Crossref, arXiv or the publisher's page between 7 Nov and 2 Dec 2026.
 
 obs-practice: {kind: observation, text: "Author's observation from building agentic research workflows, 2023–2026."}
 obs-genomics: {kind: observation, text: "Author's observation in a multi-agent genomics project (autonomous AI researcher plus orchestrator agent), 2026."}
@@ -79,3 +79,10 @@ queen2026: {kind: source, text: "Queen O, et al. DiscoveryAgent: a framework for
 
 wu2026: {kind: source, text: "Wu Z, Li Y, Tafjord O, Kim B. XYEval: agents say yes to bad advice. arXiv:2609.23939 (2026, preprint).", url: "https://arxiv.org/abs/2609.23939"}
 dolgin2026: {kind: source, text: "Dolgin E. AI co-scientists are revolutionizing how research is done. Nature. 2026;657(8133):1108–1110.", url: "https://doi.org/10.1038/d41586-026-02931-5"}
+
+sharma2024: {kind: source, text: "Sharma N, Liao QV, Xiao Z. Generative echo chamber? Effect of LLM-powered search systems on diverse information seeking. CHI 2024.", url: "https://doi.org/10.1145/3613904.3642459"}
+steyvers2025: {kind: source, text: "Steyvers M, et al. What large language models know and what people think they know. Nat Mach Intell. 2025;7(2):221–231.", url: "https://doi.org/10.1038/s42256-024-00976-7"}
+dietvorst2015: {kind: source, text: "Dietvorst BJ, Simmons JP, Massey C. Algorithm aversion: people erroneously avoid algorithms after seeing them err. J Exp Psychol Gen. 2015;144(1):114–126.", url: "https://doi.org/10.1037/xge0000033"}
+melumad2025: {kind: source, text: "Melumad S, Yun JH. Experimental evidence of the effects of large language models versus web search on depth of learning. PNAS Nexus. 2025;4(10):pgaf316.", url: "https://doi.org/10.1093/pnasnexus/pgaf316"}
+jakesch2023: {kind: source, text: "Jakesch M, et al. Co-writing with opinionated language models affects users' views. CHI 2023.", url: "https://doi.org/10.1145/3544548.3581196"}
+glickman2025: {kind: source, text: "Glickman M, Sharot T. How human–AI feedback loops alter human perceptual, emotional and social judgements. Nat Hum Behav. 2025;9(2):345–359.", url: "https://doi.org/10.1038/s41562-024-02077-2"}
