@@ -38,6 +38,15 @@
   refs: [obs-demo, sharma2024]
   defences: [foragainst, brief]
   example: "Search as hard for papers that contradict my result as for ones that support it, and show me both, even if one side is empty."
+- id: A5
+  name: "Retracted, still cited"
+  type: A
+  stage: search
+  looks_like: "The agent relies on a retracted paper and gives no warning. Asked for topic overviews, nine AI tools listed the retracted paper unflagged for 2 to 8 of 15 papers each."
+  refs: [labenbacher2026, thelwall2025]
+  defences: [fulltext, keypapers]
+  example: "For every paper you cite, check for a retraction or correction notice and tell me what you found."
+  twin: G1
 
 # B · Choosing the method (the agent)
 - id: B1
@@ -153,6 +162,22 @@
   defences: [controls, safesetup]
   example: "Before fitting a model, tell me which inputs would not be known at prediction time. Then rerun without IDs and show me how far the score drops."
   twin: F2
+- id: C8
+  name: "Answer from memory"
+  type: C
+  stage: across
+  looks_like: "You hand over your data; the answer is what is usually true in the field. On 18 single-cell questions, agents scored about 95% with the data and over 80% without it."
+  refs: [zhang2026]
+  defences: [controls, rerun]
+  example: "Show me the rows or values in my data that your answer rests on. If my data disagree with the textbook, say so."
+- id: C9
+  name: "Ask twice, two analyses"
+  type: C
+  stage: across
+  looks_like: "Same request, same data, different defensible choices each run. In a study of 150 agents, every estimate for one hypothesis was significant, yet the signs split."
+  refs: [gao2026, liang2026]
+  defences: [options, declare]
+  example: "List each choice another analyst could make differently, and rerun the main result under the main alternatives."
 
 # D · Interpreting and reporting (the agent)
 - id: D1
@@ -190,6 +215,15 @@
   defences: [recompute, signoff]
   example: "When you report that checks passed, show me their actual output."
   twin: F2
+- id: D5
+  name: "Noticed, not reported"
+  type: D
+  stage: write
+  looks_like: "The agent hit a failure or an odd value mid-run; the report does not say. In one benchmark, its reports conveyed 52% of what had happened; the full log gave 93%."
+  refs: [xu2026, florin2026, gomez2026]
+  defences: [statusnote, declare]
+  example: "At the end, list what failed, what you worked around and what looked odd, even if you think it did not matter."
+  twin: F5
 
 # E · The checking system itself
 - id: E1
@@ -234,6 +268,15 @@
   refs: [pham2026, baker2026]
   defences: [expert]
   example_from: expert
+- id: E6
+  name: "Talked into agreement"
+  type: E
+  stage: across
+  looks_like: "A panel of agents discusses and agrees. In one study, consultation made three agents unanimous more often and unanimously wrong more often, with no gain in accuracy."
+  refs: [nguyenvan2026, batra2026]
+  defences: [humancheck]
+  example: "Have each reviewing agent write its verdict before it sees any other agent's answer, and show me those first verdicts."
+  twin: F2
 
 # F · You, in the moment
 - id: F1
