@@ -1,6 +1,6 @@
 # Reference list. The build numbers these in order of first use, so never write numbers yourself.
 # kind: source (a published work; give url) · observation (the author's first-hand observation) · proposal (reasoned, not yet observed or measured)
-# Every source below was checked against Crossref, arXiv or the publisher's page between 7 Nov and 2 Dec 2026.
+# Every source below was checked against Crossref, arXiv or the publisher's page between 7 Nov and 11 Dec 2026.
 
 obs-practice: {kind: observation, text: "Author's observation from building agentic research workflows, 2023–2026."}
 obs-genomics: {kind: observation, text: "Author's observation in a multi-agent genomics project (autonomous AI researcher plus orchestrator agent), 2026."}
@@ -97,3 +97,12 @@ florin2026: {kind: source, text: "Florin L, Knecht A, Schaller U, Hagendorff T. 
 gomez2026: {kind: source, text: "Gomez F. Can escalation channels redirect reward hacking toward defect disclosure? arXiv:2608.29460 (2026, preprint).", url: "https://arxiv.org/abs/2608.29460"}
 nguyenvan2026: {kind: source, text: "Nguyen Van H, et al. Multi-agent LLM consultation increases agreement but weakens it as a deferral signal in medical question answering. arXiv:2611.35773 (2026, preprint).", url: "https://arxiv.org/abs/2611.35773"}
 batra2026: {kind: source, text: "Batra A, et al. Who convinced whom? Tracing how LLMs change their minds in multi-agent systems. arXiv:2610.35930 (2026, preprint).", url: "https://arxiv.org/abs/2610.35930"}
+
+algaba2026: {kind: source, text: "Algaba A, et al. Large language models cite what they can find and read. arXiv:2612.08965 (2026, preprint).", url: "https://arxiv.org/abs/2612.08965"}
+piao2026: {kind: source, text: "Piao X, et al. RBioBench: an execution-based benchmark for biomedical R code generation. arXiv:2612.02482 (2026, preprint).", url: "https://arxiv.org/abs/2612.02482"}
+wang2026deleg: {kind: source, text: "Wang Y, Zhao B, Yan J. Beyond competence: on the delegability of expert work to AI agents: a study in clinical research. arXiv:2612.05529 (2026, preprint).", url: "https://arxiv.org/abs/2612.05529"}
+nayak2026: {kind: source, text: "Nayak A, Georgakopoulos-Soares I. VERITUM: an agentic workflow for complete, reproducible, and citation-verified evidence reports on tumor variants. medRxiv 2026.12.06.26369774 (2026, preprint).", url: "https://doi.org/10.64898/2026.12.06.26369774"}
+defokue2026: {kind: source, text: "Defokue F, Hongler C. The Vase Test: when honest work fails the check in robot-use agents. arXiv:2612.17223 (2026, preprint).", url: "https://arxiv.org/abs/2612.17223"}
+luo2026ai4sci: {kind: source, text: "Luo G, et al. AI4Sci-Bench: end-to-end science tasks for AI agents. arXiv:2612.13502 (2026, preprint).", url: "https://arxiv.org/abs/2612.13502"}
+wei2026: {kind: source, text: "Wei Y, et al. Second opinions or echoes? Measuring shared errors across LLM peer review stages. arXiv:2612.05742 (2026, preprint).", url: "https://arxiv.org/abs/2612.05742"}
+alizadeh2026: {kind: source, text: "Alizadeh M, et al. Evaluating human intervention to mitigate methodological homogenization in AI-assisted research. arXiv:2612.13140 (2026, preprint).", url: "https://arxiv.org/abs/2612.13140"}

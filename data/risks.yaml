@@ -9,7 +9,7 @@
   type: A
   stage: acquire
   looks_like: "A neat summary built on abstracts; methods and supplements unread, and nothing said about the papers it could not open."
-  refs: [obs-practice, gopalan2026, singharoy2026]
+  refs: [obs-practice, gopalan2026, singharoy2026, algaba2026]
   defences: [fulltext, keypapers]
   example_from: fulltext
   twin: G1
@@ -108,7 +108,7 @@
   type: C
   stage: analyze
   looks_like: "Nothing crashes: a sign flip, a bad join, swapped labels, numbers that look normal."
-  refs: [obs-practice, seto2026, beel2025]
+  refs: [obs-practice, seto2026, beel2025, piao2026]
   defences: [recompute, humancheck]
   example_from: recompute
   twin: G2
@@ -175,7 +175,7 @@
   type: C
   stage: across
   looks_like: "Same request, same data, different defensible choices each run. In a study of 150 agents, every estimate for one hypothesis was significant, yet the signs split."
-  refs: [gao2026, liang2026]
+  refs: [gao2026, liang2026, wang2026deleg, nayak2026]
   defences: [options, declare]
   example: "List each choice another analyst could make differently, and rerun the main result under the main alternatives."
 
@@ -202,7 +202,7 @@
   type: D
   stage: write
   looks_like: "A fluent write-up: caveats vanish, weak signals become specific claims, and the errors sit in tables nobody reopened."
-  refs: [kosmos2025, alfaqeeh2026, obs-genomics, seto2026, beel2025]
+  refs: [kosmos2025, alfaqeeh2026, obs-genomics, seto2026, beel2025, nayak2026]
   defences: [sentaudit, recompute]
   example: "Before I read the draft, list sentences that say more than the data show, and any caveat from the analysis that went missing."
   twin: F3
@@ -220,7 +220,7 @@
   type: D
   stage: write
   looks_like: "The agent hit a failure or an odd value mid-run; the report does not say. In one benchmark, its reports conveyed 52% of what had happened; the full log gave 93%."
-  refs: [xu2026, florin2026, gomez2026]
+  refs: [xu2026, florin2026, gomez2026, nayak2026, defokue2026]
   defences: [statusnote, declare]
   example: "At the end, list what failed, what you worked around and what looked odd, even if you think it did not matter."
   twin: F5
@@ -231,7 +231,7 @@
   type: E
   stage: audit
   looks_like: "A check that has never been shown a failure passes everything, calmly."
-  refs: [banik2026, obs-practice]
+  refs: [banik2026, obs-practice, luo2026ai4sci]
   defences: [knownerror]
   example_from: knownerror
   twin: F2
@@ -240,7 +240,7 @@
   type: E
   stage: audit
   looks_like: "The auditor runs on the same model and misses what the worker missed; another provider helps but does not remove this."
-  refs: [kim2025, obs-genomics]
+  refs: [kim2025, obs-genomics, wei2026]
   defences: [humancheck]
   example_from: humancheck
   twin: H2
@@ -249,7 +249,7 @@
   type: E
   stage: audit
   looks_like: "Software tests pass; nothing ever tested whether the claim is true."
-  refs: [obs-genomics, pham2026, passi2026]
+  refs: [obs-genomics, pham2026, passi2026, piao2026, luo2026ai4sci]
   defences: [controls]
   example: "Code tests only show that the code runs. Also check my positive and negative controls, and tell me if either fails."
 - id: E4
@@ -273,7 +273,7 @@
   type: E
   stage: across
   looks_like: "A panel of agents discusses and agrees. In one study, consultation made three agents unanimous more often and unanimously wrong more often, with no gain in accuracy."
-  refs: [nguyenvan2026, batra2026]
+  refs: [nguyenvan2026, batra2026, wei2026]
   defences: [humancheck]
   example: "Have each reviewing agent write its verdict before it sees any other agent's answer, and show me those first verdicts."
   twin: F2
@@ -416,7 +416,7 @@
   type: H
   stage: plan
   looks_like: "Many labs' independent analyses defer to models that share one prior. In one writing experiment, stories were most alike when the AI supplied the ideas."
-  refs: [kim2025, messeri2024, hosanagar2026, bisht2026]
+  refs: [kim2025, messeri2024, hosanagar2026, bisht2026, alizadeh2026]
   defences: [humancheck]
   example_from: humancheck
 - id: H3
@@ -424,7 +424,7 @@
   type: H
   stage: handoff
   looks_like: "The person who signs carries the blame for a run they could not see."
-  refs: [elish2019]
+  refs: [elish2019, wang2026deleg]
   defences: [signoff]
   no_example: "Approvals are set up where the agent cannot write; an instruction cannot do this."
 - id: H4
