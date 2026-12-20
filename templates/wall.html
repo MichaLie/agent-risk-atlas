@@ -20,7 +20,17 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--page);color:var(--ink);font:16px/1.45 var(--f)}
 button{font:inherit;color:inherit}
-:focus-visible{outline:3px solid var(--agent);outline-offset:2px}
+:focus-visible{outline:3px solid var(--agent-t);outline-offset:2px}
+button:focus-visible{position:relative;z-index:5}
+.viewbtn,.filterlink{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:36px;border:1px solid #97B9B8;border-radius:8px;
+  padding:6px 12px;color:#115E5C;background:white;font:600 14px/1.15 var(--f);cursor:pointer}
+.viewbtn:hover,.filterlink:hover{background:var(--loop-tint);border-color:var(--agent-t)}
+.viewbtn::before{content:"";width:13px;height:10px;border:1.6px solid currentColor;border-radius:2px}
+.viewbtn[data-view="cards"]::before{width:14px;height:2px;border:0;background:currentColor;box-shadow:0 5px,0 -5px}
+.titlebar{display:flex;align-items:center;gap:20px;height:30px}
+#mtoggle{min-height:31px;padding-block:4px;font-size:14px;border-radius:7px;transform-origin:left bottom}
+@media (max-width:1199px), (max-height:680px){#mtoggle{transform:scale(1.22)}}
+#miniBack{display:none}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 #stage{position:relative;width:100%;overflow:hidden}
@@ -29,7 +39,7 @@ button{font:inherit;color:inherit}
 
 header.top{display:flex;justify-content:space-between;align-items:flex-start;gap:24px}
 header.top h1{font:700 30px/1 var(--fd);margin:0;letter-spacing:-.01em}
-header.top .sub{margin:5px 0 0;color:var(--muted);font-size:15px}
+header.top .sub{margin:4px 0 0;color:var(--muted);font-size:15px;line-height:1.26}
 header.top .thesis{text-align:right;font-size:15px;color:var(--muted);line-height:1.35}
 header.top .thesis b{color:var(--ink);font-weight:600}
 header.top .navpill{display:inline-block;font:600 12.5px/1.15 var(--f);color:var(--agent-t);background:var(--loop-tint);border:1px solid #BDDAD8;border-radius:999px;padding:2px 9px;text-decoration:none;margin-right:4px;vertical-align:1px}
@@ -42,18 +52,18 @@ header.top .navpill:hover{filter:brightness(.95);text-decoration:underline}
 .ch{font:600 13px var(--f);color:var(--muted);text-align:center;padding:0 0 3px;border-bottom:2px solid var(--rule)}
 .ch.across{border-bottom-style:dashed}
 .rh{font:700 13px/1.15 var(--f);padding:4px 4px 0 0}
-.cell{background:var(--cell);border-radius:6px;padding:3px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.cell{background:var(--cell);border-radius:6px;padding:2px;display:flex;flex-direction:column;gap:2px;min-width:0}
 .cell.across{background:transparent;border:1.5px dashed var(--rule)}
 .chip{position:relative;z-index:3;display:flex;gap:6px;align-items:baseline;width:100%;text-align:left;cursor:pointer;
   background:#fff;border:1px solid var(--rule);border-left:5px solid var(--c);border-radius:6px;
-  padding:3px 5px;font-size:13px;line-height:1.15}
+  min-height:24px;padding:2px 5px;font-size:13px;line-height:1.15}
 .ready .chip{transition:color .15s, border-color .15s, box-shadow .15s}
 .chip b{font:600 11px var(--fm);color:var(--muted);flex:none}
 .chip .q{margin-left:auto;flex:none;font:700 11px var(--f);color:#fff;background:var(--muted);border-radius:50%;width:16px;height:16px;display:inline-grid;place-items:center}
-.fade .chip:not(.on):not(.twin):not(.lit){color:#C2CACF;border-color:#E7EBED;border-left-color:#DDE3E6}
-.fade .chip:not(.on):not(.twin):not(.lit) b{color:#CDD4D8}
-.fade .chip:not(.on):not(.twin):not(.lit) .q{background:#D3DADE}
-.chip.on{box-shadow:0 0 0 3px var(--c);background:#fff}
+.fade .chip:not(.on):not(.twin):not(.lit){color:#52656F;border-color:#E2E8E8;border-left-color:#D0DADB;background:#F9FBFB}
+.fade .chip:not(.on):not(.twin):not(.lit) b{color:#52656F}
+.chip:hover,.pill:hover{border-color:var(--muted)}
+.chip.on{box-shadow:0 0 0 3px var(--c);background:color-mix(in srgb,var(--c) 12%,white);color:#091A21}
 .chip.twin{box-shadow:0 0 0 2.5px var(--twin)}
 .chip.lit{box-shadow:0 0 0 2.5px var(--k)}
 
@@ -70,12 +80,16 @@ header.top .navpill:hover{filter:brightness(.95);text-decoration:underline}
    Headings sit above the lines (z-index) on their lane's tint, so a line never crosses their text. */
 .strip{display:grid;grid-template-columns:1.62fr 1fr 1.2fr;gap:10px}
 .lane{background:var(--kt);border-radius:8px;padding:5px 9px 6px;display:flex;flex-direction:column;gap:3px;min-width:0}
-.lane h4{position:relative;z-index:3;align-self:flex-start;margin:0;padding-right:6px;background:var(--kt);font:700 13.5px/1.3 var(--f);letter-spacing:.06em;text-transform:uppercase;color:var(--kd)}
-.lane h4 span{font:500 13px var(--f);letter-spacing:0;text-transform:none;color:var(--ink);margin-left:8px}
-.pills{display:flex;flex-wrap:wrap;gap:3px 5px}
-.pill{position:relative;z-index:3;border:1.5px solid var(--k);background:#fff;border-radius:999px;padding:1px 9px;font-size:12.5px;cursor:pointer}
+.lane h3{position:relative;z-index:3;align-self:flex-start;margin:0;padding-right:6px;background:var(--kt);font:700 13.5px/1.3 var(--f);letter-spacing:.06em;text-transform:uppercase;color:var(--kd)}
+.lane h3 span{font:500 13px var(--f);letter-spacing:0;text-transform:none;color:var(--ink);margin-left:8px}
+.pills{display:flex;flex-wrap:wrap;gap:2px 4px}
+.pill{min-height:24px;position:relative;z-index:3;border:1.5px solid var(--k);background:#fff;border-radius:999px;padding:1px 9px;font-size:12.5px;cursor:pointer}
 .ready .pill{transition:color .15s, border-color .15s, background .15s}
-.fade .pill:not(.on):not(.lit){color:#C2CACF;border-color:#E3E8EA}
+.fade .pill:not(.on):not(.lit){color:#52656F;border-color:#CCD6DA}
+.fade .chip.on,.fade .pill.on{z-index:4}
+#canvas .chip:focus-visible,#canvas .pill:focus-visible{outline:2px solid var(--ink);outline-offset:1px;z-index:5}
+#canvas .chip.on:focus-visible{outline:1.5px dashed var(--ink);outline-offset:-2px}
+@media (prefers-reduced-motion:reduce){.ready .chip,.ready .pill{transition:none}}
 .pill.on,.pill.lit{background:var(--k);color:#fff}
 .pill.loop.on,.pill.loop.lit{background:var(--loop-t);border-color:var(--loop-t);color:#fff}
 .pill.people.on,.pill.people.lit{background:var(--people-t);border-color:var(--people-t);color:#fff}
@@ -105,6 +119,13 @@ header.top .navpill:hover{filter:brightness(.95);text-decoration:underline}
 .cap .hint b{color:var(--ink)}
 .jbtn{all:unset;cursor:pointer;border-radius:3px}
 .jbtn:hover{text-decoration:underline;color:var(--agent-t)}
+.companion{color:#125E5C;font-weight:600;text-decoration:underline;text-underline-offset:.14em}
+.companion:hover{color:var(--ink)}
+.cap .companion{font-size:16px}
+.cap .companion + .companion{margin-left:12px}
+.cap sup a{color:var(--agent-t)}
+.cap sup{white-space:nowrap}
+.cap .defs button,.cap .cov button{text-decoration:underline;text-decoration-color:#B1C1C3;text-underline-offset:.14em}
 .jbtn:focus-visible{outline:2px solid var(--agent);outline-offset:2px}
 /* fit guard: captions were fitted with Helvetica Neue; on a computer with a wider font (Aptos, Segoe UI) the script steps the text down */
 .cap.s1>div{zoom:.95} .cap.s2>div{zoom:.9} .cap.s3>div{zoom:.85}
@@ -113,35 +134,70 @@ header.top .navpill:hover{filter:brightness(.95);text-decoration:underline}
 #lines{position:absolute;inset:0;width:1600px;height:900px;pointer-events:none;z-index:2}
 #lines path{fill:none}
 
-/* mobile explorer (<760px, e.g. scanning QR code from talk slide) */
-#mview{display:none;padding:18px 16px 8px;background:var(--wall);border-bottom:1px solid var(--rule)}
-.mhdr h1{font:700 25px/1.1 var(--fd);margin:0}
-.mhdr p{margin:5px 0 0;font-size:14.5px;color:var(--muted);line-height:1.38}
-.mhdr .mthesis{margin-top:8px;font-size:14.5px;color:var(--ink);font-weight:600}
-.mnav{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 10px}
-.mnav a{display:block;text-align:center;text-decoration:none;font:600 13.5px/1.25 var(--f);padding:9px 10px;border-radius:8px;border:1px solid #BDDAD8;background:var(--loop-tint);color:var(--loop-t)}
-.mnav a.amber{background:var(--rep-tint);border-color:#ECD09C;color:var(--rep-t)}
+/* Cards are optional on the desktop and the initial view on phones. */
+#mview{display:none;max-width:880px;margin:auto;padding:0 clamp(12px,4vw,32px) 8px;background:var(--wall);border-bottom:1px solid var(--rule)}
+body.cards #stage{display:none}
+body.cards #mview{display:block}
+.cardbar{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:8px;
+  padding:10px 0;background:var(--wall);border-bottom:1px solid var(--rule)}
+.cardbar h1{font:700 clamp(17px,5vw,25px)/1.12 var(--fd);margin:0 auto 0 0;letter-spacing:-.02em}
+.filterlink{color:var(--ink);border-color:#BBCACD}
+.mhdr p{margin:12px 0 0;color:var(--muted);line-height:1.4}
+.mhdr .mthesis{margin-top:4px;color:var(--ink);font-weight:600}
+.mnav{display:flex;gap:8px;margin:14px 0 16px}
+.mnav a{flex:auto;display:grid;place-items:center;text-align:center;text-decoration:none;font:600 14px/1.3 var(--f);padding:10px 8px;border-radius:8px;border:1px solid #BDDAD8;background:var(--loop-tint);color:var(--loop-t)}
+.mnav a.amber{background:var(--rep-tint);border-color:#ECD09C;color:#754C0B}
 .mnav a.purple{grid-column:1 / -1;background:var(--people-tint);border-color:#CFC8E8;color:var(--people-t)}
-.mbar{display:flex;flex-wrap:wrap;gap:6px;padding:2px 0 12px}
-.mfbtn{flex:none;border:1.5px solid var(--rule);background:#fff;border-radius:999px;padding:5px 11px;font:600 12.5px/1.15 var(--f);cursor:pointer}
+.mnav a:hover{text-decoration:underline}
+.mbar{display:flex;flex-wrap:wrap;gap:7px;padding:0 0 16px}
+.mfbtn{border:1px solid #BBCACD;background:#fff;border-radius:999px;padding:7px 12px;min-height:36px;font:600 14px/1.2 var(--f);cursor:pointer}
+.mfbtn:hover{border-color:var(--muted)}
 .mfbtn[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
-.mlist{display:grid;gap:8px;margin-bottom:12px}
-.mcard{background:#fff;border:1px solid var(--rule);border-left:5px solid var(--mc,var(--agent));border-radius:8px;overflow:hidden}
-.mcard>button{width:100%;border:0;background:transparent;padding:11px 12px;display:flex;align-items:baseline;gap:8px;text-align:left;cursor:pointer;font-size:15px;line-height:1.25}
-.mcard>button b{font:600 12.5px var(--fm);color:var(--muted);flex:none}
-.mcard>button .mstage{margin-left:auto;font:600 11.5px var(--f);color:var(--muted);background:var(--cell);padding:2px 7px;border-radius:999px;flex:none}
-.mbody{padding:0 12px 12px;border-top:1px solid var(--cell);font-size:14.5px;line-height:1.4;display:grid;gap:7px}
-.mbody p{margin:8px 0 0}
-.mbody .mex{font-style:italic;color:#3B4A53;background:var(--cell);padding:8px 10px;border-radius:6px;margin-top:2px}
-.mbody .mdefs{display:grid;gap:6px;margin-top:2px}
-.mbody .mdefs div{border-left:3.5px solid var(--k);padding-left:8px;font-size:14px;line-height:1.35}
-.mbody .mdefs b{display:block;font-size:14.5px;line-height:1.25;margin-bottom:1px}
-.mtoggle{display:none;margin:8px auto 0;border:1px solid var(--rule);background:#fff;border-radius:999px;padding:5px 12px;font:600 12.5px var(--f);color:var(--muted);cursor:pointer}
+.mlist{display:grid;gap:10px;margin-bottom:12px}
+.mcard{background:#fff;border:1px solid var(--rule);border-left:5px solid var(--mc,var(--agent));border-radius:9px;min-width:0}
+.mcard.expanded{border-color:var(--mc);box-shadow:0 2px 6px #13232B0C}
+.mcard>button{width:100%;border:0;border-radius:6px;background:transparent;padding:12px;display:flex;align-items:center;gap:9px;min-height:48px;text-align:left;cursor:pointer;font-size:16px;line-height:1.3}
+.mcard>button:hover{background:#F4F7F6}
+.mcard>button[aria-expanded=true]{font-weight:650;background:color-mix(in srgb,var(--mc) 7%,white)}
+.mcard>button:focus-visible{outline:2px solid var(--agent-t);outline-offset:-2px}
+.mcard>button b{font:600 13px var(--fm);color:var(--muted);flex:none}
+.mcard>button .mname{flex:1;min-width:0;overflow-wrap:anywhere}
+.mcard>button .mstage{font:600 12px var(--f);color:#465A65;background:var(--cell);padding:3px 8px;border-radius:6px}
+.mcard>button::after{content:"";flex:none;width:7px;height:7px;border:solid var(--muted);border-width:0 1.7px 1.7px 0;transform:rotate(45deg);margin:0 3px 4px 2px}
+.mcard>button[aria-expanded=true]::after{transform:rotate(225deg);margin:4px 3px 0 2px}
+.mbody{padding:10px 14px 14px;border-top:1px solid var(--cell);font-size:16px;line-height:1.48;display:grid;gap:12px;overflow-wrap:anywhere}
+.mbody p{margin:0}
+.mbody .mex{font-style:italic;color:#33464F;background:var(--cell);padding:10px 12px;border-radius:6px}
+.mbody .mdefs{display:grid;gap:12px}
+.mbody .mdefs div{border-left:4px solid var(--k);padding-left:12px}
+.mbody .mdefs b{display:block}
+.mbody .jbtn,.mbody .companion{display:inline-block;min-height:28px;max-width:100%;box-sizing:border-box;line-height:1.45;text-align:left;text-decoration:underline;text-underline-offset:.16em;text-decoration-color:#8DA9AC}
+.mbody .jbtn{color:#164D50}
+.mbody .refnums{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:14px;color:var(--muted)}
+.refnums a{display:inline-grid;place-items:center;min-width:30px;min-height:28px;border-radius:5px;color:#125E5C;background:var(--loop-tint);text-decoration:none;font-weight:600}
+.refnums a:hover{text-decoration:underline}
+.mbody .deflabel{font-size:13px;font-weight:700;color:var(--muted);margin:0 0 -7px}
+.mbody .related{display:flex;flex-wrap:wrap;gap:4px 16px}
+#mview :is(button,a,.mcard,.mbar){scroll-margin-block:calc(var(--bar-height,57px) + 10px) 14px}
 @media (max-width:759px){
-  body:not(.force-wall) #stage{display:none}
-  body:not(.force-wall) #mview{display:block}
-  .mtoggle{display:inline-block}
+  body:not(.cards) #miniBack{display:flex;margin:12px auto}
+  #mtoggle{display:none}
 }
+@media (max-width:580px){
+  .mnav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .mcard>button[data-id]{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 9px}
+  .mcard>button .mstage{grid-column:2;grid-row:2;justify-self:start}
+  .mcard>button[data-id]::after{grid-column:3;grid-row:1 / 3}
+  .mcard>button[data-id] b{align-self:start;line-height:1.6}
+  .cardbar{gap:6px}
+  .cardbar button{font-size:13px;padding:7px 9px}
+  .mfbtn{font-size:13px;padding-inline:11px}
+}
+@media (max-width:359px){
+  .cardbar .viewbtn::before{display:none}
+  .cardbar button{padding-inline:7px}
+}
+@media (max-height:420px){.cardbar{position:static}}
 
 /* notes below the wall */
 .notes{max-width:1040px;margin:0 auto;padding:36px max(16px, env(safe-area-inset-right, 0px)) 64px max(16px, env(safe-area-inset-left, 0px));display:grid;gap:22px}
@@ -155,11 +211,15 @@ header.top .navpill:hover{filter:brightness(.95);text-decoration:underline}
 .notes .exl{margin:0;padding-left:1.2em;display:grid;gap:6px;font-size:15px}
 </style>
 
-<div id="stage" aria-label="Agent Risk Atlas wall">
+<main>
+<div id="stage" role="region" aria-label="Agent Risk Atlas poster">
   <div id="canvas">
     <header class="top">
       <div>
-        <h1>Agent Risk Atlas</h1>
+        <div class="titlebar">
+          <h1>Agent Risk Atlas</h1>
+          <button type="button" class="viewbtn" data-view="cards" id="mtoggle" aria-controls="mview">Card view</button>
+        </div>
         <p class="sub" id="sub"></p>
       </div>
       <div class="thesis"><b>Checks protect the result. Thinking first protects you.</b><br><a class="navpill purple" href="essay.html">Read the essay →</a><a class="navpill" href="paths.html#paper">Into the paper →</a><a class="navpill amber" href="paths.html#deskill">Into deskilling →</a> <span id="counts"></span></div>
@@ -171,8 +231,25 @@ header.top .navpill:hover{filter:brightness(.95);text-decoration:underline}
     <svg id="lines" aria-hidden="true"></svg>
   </div>
 </div>
-<div id="mview" aria-label="Agent Risk Atlas mobile explorer"></div>
-<div style="text-align:center"><button type="button" class="mtoggle" id="mtoggle">Show miniature 16:9 poster instead</button></div>
+<button type="button" class="viewbtn" data-view="cards" id="miniBack" aria-controls="mview">Back to cards</button>
+<section id="mview" aria-label="Agent Risk Atlas cards">
+  <header class="cardbar">
+    <h1>Agent Risk Atlas</h1>
+    <button type="button" class="filterlink" aria-controls="filters">Filters</button>
+    <button type="button" class="viewbtn" data-view="poster" aria-controls="stage">Poster<span class="sr"> view</span></button>
+  </header>
+  <div class="mhdr">
+    <p>How research with AI agents goes wrong, who is involved and what protects you.</p>
+    <p class="mthesis">Checks protect the result. Thinking first protects you.</p>
+    <nav class="mnav" aria-label="Explore the Atlas">
+      <a class="purple" href="essay.html">Read the 10-minute essay →</a>
+      <a href="paths.html#paper">Into the paper →</a>
+      <a class="amber" href="paths.html#deskill">Into deskilling →</a>
+    </nav>
+  </div>
+  <div class="mbar" id="filters" role="group" aria-label="Filter risks or show defences"></div>
+  <div class="mlist"></div>
+</section>
 <p class="sr" role="status" id="status"></p>
 
 <div class="notes">
@@ -180,11 +257,14 @@ header.top .navpill:hover{filter:brightness(.95);text-decoration:underline}
     <h2>About</h2>
     <p id="about"></p>
     <p class="small" id="howmade"></p>
-    <p class="small">Related: <a href="https://michalie.github.io/publishing-under-ai/" target="_blank" rel="noopener">Publishing Under AI</a>: how scientific writing and peer review are coping with AI, where researchers disagree, and what is being tried · <a href="https://michalie.github.io/journal-ai-policies/" target="_blank" rel="noopener">What journals actually require</a>: what publishers say about generative AI.</p>
+    <p class="small">Explore <a href="https://michalie.github.io/" rel="noreferrer">AI for Science ↗</a>, read how peer review is changing in <a href="https://michalie.github.io/publishing-under-ai/" target="_blank" rel="noopener noreferrer">Publishing Under AI ↗</a> or check <a href="https://michalie.github.io/journal-ai-policies/" target="_blank" rel="noopener noreferrer">journal policies on AI ↗</a>.</p>
   </section>
   <section>
     <h2>How to read it</h2>
-    <p>Columns follow the research loop; a risk sits at the step where the failure arises. Rows say who fails. Many are old failures that agents make faster and quieter. Click a risk to see the human failure that often lets it through (dark ring and dashed line) and the defences against it; click a defence to see what it covers; click empty space or press Esc to reset; arrow keys step through the risks. A ? marks an open question: nothing here convinces the author yet. Clicking a risk or a defence also shows an example you could adapt for your agent's instructions. For a ten-minute narrative introduction aimed at researchers and PhD students, read <a href="essay.html">The Quiet Errors Inside Good-Looking Science</a>; a visual companion page also traces seven concrete errors <a href="paths.html#paper">into the paper</a> and five capability tracks <a href="paths.html#deskill">into deskilling</a> as you switch defence groups on.</p>
+    <p>Columns follow the research loop. Rows show who fails. Many are old failures that agents make faster and quieter. A question mark flags an open question where the author has yet to find a convincing defence.</p>
+    <p>Choose a risk to see what protects you. A dark ring and dashed line point to a human failure that can let the error through. Choose a defence to see which risks it covers. Copy the page address to share your selection.</p>
+    <p>Use the poster for a group discussion. Switch to cards for larger text and choose <b>Filters</b> to see a group. The left and right arrow keys move through risks on the poster or through the current group in cards. Esc clears the selection. On the poster, you can also click empty space.</p>
+    <p>Start with the essay <a href="essay.html">The Quiet Errors Inside Good-Looking Science</a>, follow seven errors <a href="paths.html#paper">into the paper</a> or see how five everyday shortcuts can lead to <a href="paths.html#deskill">deskilling</a>.</p>
   </section>
   <section>
     <h2>Example instructions</h2>
@@ -196,6 +276,7 @@ header.top .navpill:hover{filter:brightness(.95);text-decoration:underline}
     <ol id="reflist"></ol>
   </section>
 </div>
+</main>
 
 <script>
 const DATA = /*__DATA__*/null;
@@ -231,21 +312,39 @@ const strip = document.getElementById('strip');
 const pill = d => `<button type="button" class="pill ${d.kind}" data-def="${d.id}" style="--k:${kcol(d.kind)}" aria-pressed="false">${esc(d.name)}</button>`;
 strip.innerHTML = Object.entries(M.kinds).map(([k, K]) =>
   `<div class="lane" role="group" aria-label="${esc(K.name)}: ${esc(K.says)}" style="--k:${kcol(k)};--kt:var(--${k}-tint);--kd:var(--${k}-t)">` +
-  `<h4>${esc(K.name)}<span>${esc(K.says)}</span></h4>` +
+  `<h3>${esc(K.name)}<span>${esc(K.says)}</span></h3>` +
   `<div class="pills">${DF.filter(d => d.kind === k).map(pill).join('')}</div></div>`).join('');
 
 document.getElementById('examples').innerHTML = Object.entries(M.kinds).map(([k, K]) =>
   `<h3 style="color:var(--${k}-t)">${esc(K.name)}</h3><ul class="exl">${DF.filter(d => d.kind === k).map(d =>
     `<li><b>${esc(d.name)}.</b> ${d.example ? esc(d.example) : `<i>${esc(d.no_example)}</i>`}</li>`).join('')}</ul>`).join('');
 
-const cite = nums => nums.length ? `<sup>[${nums.map(n => `<a href="#ref-${n}" tabindex="-1" style="color:inherit">${n}</a>`).join(', ')}]</sup>` : '';
+const cite = nums => nums.length ? `<sup>[${nums.map(n => `<a href="#ref-${n}" aria-label="Reference ${n}">${n}</a>`).join(', ')}]</sup>` : '';
+const cardRefs = nums => nums.length
+  ? `<div class="refnums">References ${nums.map(n => `<a href="#ref-${n}" aria-label="Reference ${n}">${n}</a>`).join('')}</div>`
+  : '';
 const defHow = d => `<div style="--k:${kcol(d.kind)}"><b><button type="button" class="jbtn" data-jump-def="${d.id}">${esc(d.name)}</button></b>${esc(d.does)}</div>`;
 const stageLabel = Object.fromEntries(M.stages.map(s => [s.id, s.label]));
-let mfilter = 'all';
+let mfilter = 'all', lastGroup = 'all';
+
+// Each link is a way to explore the question, separate from the numbered evidence.
+const companions = {
+  datatiers: ['research-coding-agents-wiki/#data-question', 'Compare data classes in Coding Agents'],
+  policy: ['journal-ai-policies/#do', 'Check what to record for a journal'],
+  foragainst: ['Research-Intelligence-Engine/#moves', 'See Two Librarians in the Research Intelligence Engine'],
+  B5: ['life-science-benchmarks/walkthrough.html', 'Try the single-cell case in Benchmarks']
+};
+function companion(id){
+  const pair = companions[id];
+  return pair ? ` <a class="companion" href="https://michalie.github.io/${pair[0]}" rel="noreferrer">${esc(pair[1])}&nbsp;↗</a>` : '';
+}
+const related = id => id === 'B5'
+  ? `<a class="companion" href="paths.html#paper/replicates/0">Follow the error into a paper&nbsp;→</a> ${companion(id)}`
+  : '';
 
 document.getElementById('reflist').innerHTML = REFS.map(r => `<li id="ref-${r.n}" value="${r.n}">${r.url ? `<a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.text)}</a>` : esc(r.text)}<span class="kind">${esc(r.kind)}</span></li>`).join('');
 document.getElementById('about').innerHTML = `A working map of how research with AI agents goes wrong, by ${esc(M.author)} (version ${esc(M.version)}, ${esc(M.date)}). It is one person's working map, incomplete and not an ELIXIR guideline, and it covers honest mistakes only. Agent-side failures are catalogued in more depth elsewhere<sup>[<a href="#ref-${DATA.cite.fei2026}">${DATA.cite.fei2026}</a>]</sup>; this atlas adds the human and team failures that let them through, and the defences. <b>Defences are the author's working practice; none has been tested in a study yet.</b> Three ideas behind them have support from experiments in other settings: adding a step before the AI's answer is shown, so that people follow wrong answers less often<sup>[<a href="#ref-${DATA.cite.bucinca2021}">${DATA.cite.bucinca2021}</a>]</sup>; making that answer quick to check<sup>[<a href="#ref-${DATA.cite.vasconcelos2023}">${DATA.cite.vasconcelos2023}</a>]</sup>; and keeping a real share of the creative work with the person: by their own timing writers took no longer, they reported higher satisfaction, and their stories were less uniform than when they only approved the AI's work<sup>[<a href="#ref-${DATA.cite.hosanagar2026}">${DATA.cite.hosanagar2026}</a>]</sup>.`;
-document.getElementById('howmade').textContent = 'How it was made: drafted with AI agents (Claude, by Anthropic), checked and edited by the author. Three cited works have Anthropic authors: the study on analysts following an agent’s lean (F1, G7), the study on skill formation (G2) and ImpossibleBench (C6). Every published source was checked against Crossref, arXiv or the publisher between 7 Nov and 11 Dec 2026; observations and proposals are labelled as such.';
+document.getElementById('howmade').textContent = 'How it was made: drafted with AI agents (Claude, by Anthropic), checked and edited by the author. Three cited works have Anthropic authors: the study on analysts following an agent’s lean (F1, G7), the study on skill formation (G2) and ImpossibleBench (C6). Every published source was checked against Crossref, arXiv or the publisher between 7 Nov and 11 Dec 2026; observations and proposals are labelled as such. OpenAI Codex helped update navigation and test the interface in version 1.13.';
 
 /* ---------- spotlight ---------- */
 const canvas = document.getElementById('canvas');
@@ -277,31 +376,35 @@ function fitCaption(){
   }
 }
 
+const filterBar = document.getElementById('filters');
+const cardList = mview.querySelector('.mlist');
+const cardBar = mview.querySelector('.cardbar');
+const filters = [
+  {id: 'all', label: `All risks (${R.length})`},
+  ...M.who.map(w => ({id: w.id, label: w.label})),
+  {id: 'defs', label: `Defences (${DF.length})`},
+];
+filterBar.innerHTML = filters.map(f =>
+  `<button type="button" class="mfbtn" data-mf="${f.id}">${esc(f.label)}</button>`
+).join('');
+
 function renderMobile(){
   const sel = state.sel ? byId[state.sel] : null;
-  const def = state.def ? defById[state.def] : null;
-  if (def && mfilter !== 'defs') mfilter = 'defs';
+  if (state.def) mfilter = 'defs';
+  if (sel && mfilter === 'defs') mfilter = lastGroup;
   if (sel && mfilter !== 'all' && mfilter !== sel.who) mfilter = 'all';
-
-  const filters = [
-    {id: 'all', label: `All (${R.length})`},
-    ...M.who.map(w => ({id: w.id, label: w.label})),
-    {id: 'defs', label: `Defences (${DF.length})`},
-  ];
-  let h = `<div class="mhdr"><h1>Agent Risk Atlas</h1><p>How research with AI agents goes wrong: who fails, where in the loop, and what protects you.</p>` +
-    `<div class="mthesis">Checks protect the result. Thinking first protects you.</div>` +
-    `<div class="mnav"><a class="purple" href="essay.html">Read the 10-min introductory essay →</a><a href="paths.html#paper">1 · Into the paper →</a><a class="amber" href="paths.html#deskill">2 · Into deskilling →</a></div></div>` +
-    `<div class="mbar" role="tablist" aria-label="Filter risks or defences">` +
-    filters.map(f => `<button type="button" class="mfbtn" data-mf="${f.id}" aria-pressed="${mfilter === f.id}">${esc(f.label)}</button>`).join('') +
-    `</div><div class="mlist">`;
-
+  if (mfilter !== 'defs') lastGroup = mfilter;
+  for (const button of filterBar.children){
+    button.setAttribute('aria-pressed', String(mfilter === button.dataset.mf));
+  }
+  let h = '';
   if (mfilter === 'defs'){
     h += DF.map(d => {
       const open = state.def === d.id;
       const cov = open ? R.filter(r => r.defences.includes(d.id)) : [];
-      return `<div class="mcard" style="--mc:${kcol(d.kind)}">` +
-        `<button type="button" data-def="${d.id}" aria-expanded="${open}"><span><b>${esc(M.kinds[d.kind].name)}</b> · ${esc(d.name)}</span></button>` +
-        (open ? `<div class="mbody"><p>${esc(d.does)}</p>` +
+      return `<div class="mcard${open ? ' expanded' : ''}" style="--mc:${kcol(d.kind)}">` +
+        `<button type="button" data-def="${d.id}" aria-expanded="${open}"><span class="mname"><b>${esc(M.kinds[d.kind].name)}</b> · ${esc(d.name)}</span></button>` +
+        (open ? `<div class="mbody"><p>${esc(d.does)}</p>${companions[d.id] ? '<p>' + companion(d.id) + '</p>' : ''}` +
           (d.example ? `<div class="mex">“${esc(d.example)}”</div>` : `<div class="mex">${esc(d.no_example)}</div>`) +
           `<p><b>Protects against:</b> ${cov.map(r => `<button type="button" class="jbtn" data-jump-risk="${r.id}"><b>${r.id}</b> ${esc(r.name)}</button>`).join(' · ')}</p></div>` : '') +
         `</div>`;
@@ -312,25 +415,28 @@ function renderMobile(){
       const open = state.sel === r.id;
       const tw = open && r.twin ? byId[r.twin] : null;
       const lets = open ? letsThrough(r.id) : [];
-      return `<div class="mcard" style="--mc:${col(r.who)}">` +
-        `<button type="button" data-id="${r.id}" aria-expanded="${open}"><b>${r.id}</b><span>${esc(r.name)}${r.open ? ' (?)' : ''}</span><span class="mstage">${esc(stageLabel[r.stage])}</span></button>` +
-        (open ? `<div class="mbody"><p>${esc(r.looks_like)} ${cite(r.refnums)}</p>` +
+      const more = open ? related(r.id) : '';
+      return `<div class="mcard${open ? ' expanded' : ''}" style="--mc:${col(r.who)}">` +
+        `<button type="button" data-id="${r.id}" aria-expanded="${open}"><b>${r.id}</b><span class="mname">${esc(r.name)}${r.open ? ' (?)' : ''}</span><span class="mstage">${esc(stageLabel[r.stage])}</span></button>` +
+        (open ? `<div class="mbody"><p>${esc(r.looks_like)}</p>${cardRefs(r.refnums)}` +
           (tw ? `<p>Often let through by <button type="button" class="jbtn" data-jump-risk="${tw.id}"><b>${tw.id} ${esc(tw.name)}</b></button></p>` : '') +
           (lets.length ? `<p>Often lets through: ${lets.map(x => `<button type="button" class="jbtn" data-jump-risk="${x.id}"><b>${x.id} ${esc(x.name)}</b></button>`).join(' · ')}</p>` : '') +
-          (r.open ? `<p><i>Open question — for discussion.</i></p>` : `<div class="mdefs">${r.defences.map(id => defHow(defById[id])).join('')}</div>`) +
+          (r.open ? `<p><i>Open question — for discussion.</i></p>` : `<h2 class="deflabel">What protects you</h2><div class="mdefs">${r.defences.map(id => defHow(defById[id])).join('')}</div>`) +
           (r.example ? `<div class="mex">“${esc(r.example)}”</div>` : r.no_example ? `<div class="mex">${esc(r.no_example)}</div>` : '') +
+          (more ? `<div class="related">${more}</div>` : '') +
           `</div>` : '') +
         `</div>`;
     }).join('');
   }
-  h += `</div>`;
-  mview.innerHTML = h;
+  cardList.innerHTML = h;
 }
+
+const twinsOf = sel => sel ? (sel.twin ? [sel.twin] : letsThrough(sel.id).map(r => r.id)) : [];
 
 function apply(){
   const sel = state.sel ? byId[state.sel] : null;
   const def = state.def ? defById[state.def] : null;
-  const twinIds = sel ? (sel.twin ? [sel.twin] : letsThrough(sel.id).map(r => r.id)) : [];
+  const twinIds = twinsOf(sel);
   const litDefs = sel ? sel.defences : [];
   const litRisks = def ? R.filter(r => r.defences.includes(def.id)).map(r => r.id) : [];
   canvas.classList.toggle('fade', !!(sel || def));
@@ -351,10 +457,11 @@ function apply(){
   let status = '';
   if (sel){
     const tw = sel.twin ? byId[sel.twin] : null, lets = letsThrough(sel.id);
+    const more = related(sel.id);
     cap.style.setProperty('--capc', col(sel.who));
     cap.innerHTML = `<div><h3><small>${sel.id} · ${esc(M.types[sel.type])}</small>${esc(sel.name)}</h3>
       <p>${esc(sel.looks_like)} ${cite(sel.refnums)}</p>
-      ${tw ? `<p class="meta">Often let through by <button type="button" class="jbtn" data-jump-risk="${tw.id}"><b>${tw.id} ${esc(tw.name)}</b></button></p>` : ''}
+      ${tw || more ? `<p class="meta">${tw ? `Often let through by <button type="button" class="jbtn" data-jump-risk="${tw.id}"><b>${tw.id} ${esc(tw.name)}</b></button>` : ''}${tw && more ? ' · ' : ''}${more}</p>` : ''}
       ${lets.length ? `<p class="meta">Often lets through: <b>${lets.map(r => `<button type="button" class="jbtn" data-jump-risk="${r.id}">${r.id} ${esc(r.name)}</button>`).join(' · ')}</b></p>` : ''}
       ${sel.example ? `<p class="ex"><span>For example, tell your agent:</span> “${esc(sel.example)}”</p>`
         : sel.no_example ? `<p class="ex"><span>No example instruction.</span> ${esc(sel.no_example)}</p>` : ''}</div>
@@ -364,7 +471,7 @@ function apply(){
   } else if (def){
     const cov = R.filter(r => r.defences.includes(def.id));
     cap.style.setProperty('--capc', kcol(def.kind));
-    cap.innerHTML = `<div><h3><small>${esc(M.kinds[def.kind].name)} · ${esc(M.kinds[def.kind].says)}</small>${esc(def.name)}</h3><p>${esc(def.does)}</p>
+    cap.innerHTML = `<div><h3><small>${esc(M.kinds[def.kind].name)} · ${esc(M.kinds[def.kind].says)}</small>${esc(def.name)}</h3><p>${esc(def.does)}${companion(def.id)}</p>
       ${def.example
         ? `<p class="ex"><span>For example, tell your agent:</span> “${esc(def.example)}”</p>`
         : `<p class="ex"><span>No example instruction.</span> ${esc(def.no_example)}</p>`}</div>
@@ -428,64 +535,155 @@ function drawLines(sel, def, twinIds){
   svg.innerHTML = s;
 }
 
+const stage = document.getElementById('stage');
+// During a WebKit resize the media query can still describe the previous viewport.
+const isPhone = () => window.innerWidth < 760;
+// Remember a deliberate switch only for this history entry. Shared links keep the normal default.
+let viewChoice = typeof history.state?.atlasCards === 'boolean' ? history.state.atlasCards : null;
+const inCards = () => document.body.classList.contains('cards');
+
 function fit(){
+  document.body.classList.toggle('cards', viewChoice ?? isPhone());
+  if (inCards()){
+    const top = getComputedStyle(cardBar).position === 'sticky' ? cardBar.offsetHeight : 0;
+    mview.style.setProperty('--bar-height', top + 'px');
+    return;
+  }
   scale = Math.max(0.1, Math.min(window.innerWidth / 1600, window.innerHeight / 900));
-  if (window.innerWidth < 760) scale = Math.max(0.1, window.innerWidth / 1600);
+  if (isPhone()) scale = Math.max(0.1, window.innerWidth / 1600);
   canvas.style.transform = `scale(${scale})`;
   canvas.style.left = Math.max(0, (window.innerWidth - 1600 * scale) / 2) + 'px';
-  document.getElementById('stage').style.height = (900 * scale) + 'px';
+  stage.style.height = (900 * scale) + 'px';
+  fitCaption();
+  const sel = byId[state.sel];
+  drawLines(sel, defById[state.def], twinsOf(sel));
+}
+
+// Use the active layout's button. The other layout still contains the same IDs in data attributes.
+function controlFor(id){
+  if (!id) return null;
+  const root = inCards() ? cardList : canvas;
+  return root.querySelector(`button[data-id="${id}"],button[data-def="${id}"]`);
+}
+function reveal(id = state.sel || state.def, nearest = false){
+  const control = controlFor(id);
+  if (control) control.focus({preventScroll:true});
+  if (inCards() && control){
+    control.parentElement.scrollIntoView({block:nearest ? 'nearest' : 'start'});
+  } else if (!nearest){
+    window.scrollTo(0, 0);
+    if (!control){
+      const button = inCards() ? mview.querySelector('[data-view]') : document.getElementById(isPhone() ? 'miniBack' : 'mtoggle');
+      button.focus({preventScroll:true});
+    }
+  }
+}
+
+function syncHash(remember){
+  const id = state.sel || state.def;
+  const url = id ? '#' + id : location.pathname + location.search;
+  // A related entry gets a Back step. Browsing the poster with the arrows does not fill the history.
+  try {
+    const entry = {atlasCards: viewChoice};
+    if (remember && id && location.hash !== url) history.pushState(entry, '', url);
+    else history.replaceState(entry, '', url);
+  } catch {
+    // Filtering and keyboard navigation also work in restricted local file viewers.
+  }
+}
+function selectEntry(id, remember = false){
+  state.sel = byId[id] ? id : null;
+  state.def = defById[id] ? id : null;
+  syncHash(remember);
   apply();
 }
 
-function syncHash(){
-  const h = state.sel ? '#' + state.sel : state.def ? '#' + state.def : location.pathname + location.search;
-  history.replaceState(null, '', h);
-}
-
-const order = R.map(r => r.id);
 document.addEventListener('click', e => {
-  const mt = e.target.closest('#mtoggle');
-  if (mt){
-    const fw = document.body.classList.toggle('force-wall');
-    mt.textContent = fw ? 'Back to mobile card view' : 'Show miniature 16:9 poster instead';
-    fit();
+  const button = e.target.closest('button');
+  if (button){
+    const d = button.dataset;
+    if (d.view){
+      viewChoice = d.view === 'cards';
+      syncHash(false);
+      fit();
+      reveal();
+      return;
+    }
+    if (button.classList.contains('filterlink')){
+      filterBar.querySelector('[aria-pressed=true]').focus({preventScroll:true});
+      filterBar.scrollIntoView({block:'start'});
+      return;
+    }
+    if (d.mf){
+      mfilter = d.mf;
+      selectEntry(null);
+      return;
+    }
+    const jump = d.jumpRisk || d.jumpDef;
+    if (jump){
+      selectEntry(jump, true);
+      reveal();
+      return;
+    }
+    const id = d.id || d.def;
+    if (id){
+      const closing = id === (state.sel || state.def);
+      selectEntry(closing ? null : id);
+      if (inCards()) reveal(id, closing);
+      return;
+    }
+  }
+  if (e.target.closest('#canvas') && !e.target.closest('#cap,a')) selectEntry(null);
+});
+
+document.addEventListener('keydown', e => {
+  if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || e.target.closest('input,textarea,select,[contenteditable]')) return;
+  const current = state.sel || state.def;
+  if (e.key === 'Escape' && current){
+    const inside = e.target.closest('.mcard,#cap');
+    selectEntry(null);
+    if (inside) reveal(current, true);
     return;
   }
-  const mf = e.target.closest('[data-mf]');
-  if (mf){ mfilter = mf.dataset.mf; state.sel = null; state.def = null; syncHash(); renderMobile(); return; }
-  const jr = e.target.closest('[data-jump-risk]'), jd = e.target.closest('[data-jump-def]');
-  if (jr){ state.sel = jr.dataset.jumpRisk; state.def = null; syncHash(); apply(); return; }
-  if (jd){ state.def = jd.dataset.jumpDef; state.sel = null; syncHash(); apply(); return; }
-  const mc = e.target.closest('.mcard>button[data-id]'), md = e.target.closest('.mcard>button[data-def]');
-  if (mc){ state.sel = state.sel === mc.dataset.id ? null : mc.dataset.id; state.def = null; syncHash(); apply(); return; }
-  if (md){ state.def = state.def === md.dataset.def ? null : md.dataset.def; state.sel = null; syncHash(); apply(); return; }
-  const c = e.target.closest('.chip'), p = e.target.closest('.pill');
-  if (c){ state.sel = state.sel === c.dataset.id ? null : c.dataset.id; state.def = null; syncHash(); apply(); return; }
-  if (p){ state.def = state.def === p.dataset.def ? null : p.dataset.def; state.sel = null; syncHash(); apply(); return; }
-  if (e.target.closest('#canvas') && !e.target.closest('#cap') && !e.target.closest('a')){
-    state.sel = null; state.def = null; syncHash(); apply();
-  }
+  if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+  if (e.target.closest('.notes')) return;
+  const order = !inCards() || mfilter === 'all' ? R : mfilter === 'defs' ? DF : R.filter(r => r.who === mfilter);
+  const i = order.findIndex(r => r.id === current);
+  const n = e.key === 'ArrowRight' ? (i + 1) % order.length : (i <= 0 ? order.length - 1 : i - 1);
+  selectEntry(order[n].id);
+  reveal();
+  e.preventDefault();
 });
-document.addEventListener('keydown', e => {
-  if (e.key === 'Escape'){ state.sel = null; state.def = null; syncHash(); apply(); return; }
-  if ((e.key === 'ArrowRight' || e.key === 'ArrowLeft') && !e.target.closest('input')){
-    const i = state.sel ? order.indexOf(state.sel) : -1;
-    const n = e.key === 'ArrowRight' ? (i + 1) % order.length : (i <= 0 ? order.length - 1 : i - 1);
-    state.sel = order[n]; state.def = null; syncHash(); apply();
-    const el = document.querySelector(`.chip[data-id="${state.sel}"]`);
-    if (el && el.offsetParent) el.focus({ preventScroll: true });
-    e.preventDefault();
+
+function readLocation(){
+  let id;
+  try { id = decodeURIComponent(location.hash.slice(1)); } catch { id = ''; }
+  if (/^ref-\d+$/.test(id)){
+    if (!cardList.firstElementChild) apply();
+    return;
   }
-});
-function fromHash(){
-  const h = decodeURIComponent(location.hash.slice(1));
-  if (h.startsWith('ref-')) return;
-  state.sel = byId[h] ? h : null; state.def = defById[h] ? h : null;
+  state.sel = Object.hasOwn(byId, id) ? id : null;
+  state.def = Object.hasOwn(defById, id) ? id : null;
+  apply();
+  if (state.sel || state.def) reveal();
 }
-window.addEventListener('hashchange', () => { fromHash(); apply(); });
-window.addEventListener('resize', fit);
+window.addEventListener('hashchange', readLocation);
+// Back can restore a scroll position after layout. Recover only a selection outside the visible area.
+window.addEventListener('pageshow', () => requestAnimationFrame(() => {
+  const id = state.sel || state.def;
+  if (!id || location.hash !== '#' + id) return;
+  const box = controlFor(id).getBoundingClientRect();
+  const top = inCards() && getComputedStyle(cardBar).position === 'sticky' ? cardBar.offsetHeight : 0;
+  if (box.top < top - 1 || box.bottom > window.innerHeight || (!inCards() && window.scrollY > 0)) reveal(id);
+}));
+window.addEventListener('resize', () => {
+  const wasCards = inCards();
+  const onAtlas = !location.hash.startsWith('#ref-') && (wasCards ? mview : stage).getBoundingClientRect().bottom > 0;
+  fit();
+  if (wasCards !== inCards() && onAtlas && (state.sel || state.def)) reveal();
+});
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
-fromHash();
 fit();
+readLocation();
 requestAnimationFrame(() => document.body.classList.add('ready'));
 </script>
