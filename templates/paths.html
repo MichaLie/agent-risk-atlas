@@ -37,7 +37,7 @@ a{color:var(--agent-t)}
 .modes{display:inline-flex;background:var(--cell);border:1.5px solid var(--rule);border-radius:10px;padding:3px;gap:3px;flex:none;margin-top:2px}
 .mbtn{border:0;background:transparent;padding:7px 14px;border-radius:7px;font:600 14.5px/1.1 var(--f);color:var(--muted);cursor:pointer}
 .ready .mbtn{transition:background .15s,color .15s}
-.mbtn[aria-selected="true"]{background:var(--ink);color:#fff;box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.mbtn[aria-pressed="true"]{background:var(--ink);color:#fff;box-shadow:0 1px 2px rgba(0,0,0,.12)}
 
 /* Controls: scenarios + defence steps */
 .ctls{display:flex;flex-direction:column;gap:7px;background:var(--cell);border:1px solid var(--rule);border-radius:10px;padding:8px 12px}
@@ -64,13 +64,19 @@ a{color:var(--agent-t)}
 .cards.cols-5 .card{padding:15px 16px;gap:9px}
 .ready .card{transition:opacity .18s,border-color .18s,box-shadow .18s}
 .card.stopped-here{border-color:var(--sc);border-top-color:var(--sc);box-shadow:0 0 0 2.5px var(--sc)}
-.card.downstream{opacity:.52;background:#F8FAFA}
+.card.downstream{border-top-color:#AFBFC3;background:#F2F5F5}
+.card.downstream .cbody,.card.downstream h2{color:#51616A}
+.risklinks{display:grid;justify-items:start;gap:4px;margin-top:3px;font-size:13px;font-weight:600}
+.risklinks a{color:var(--agent-t);text-underline-offset:.16em}
+.risklinks a:hover,.dtag:hover{color:var(--ink)}
+.dtag{text-underline-offset:.16em;overflow-wrap:anywhere;max-width:100%}
+@media (prefers-reduced-motion:reduce){.ready :is(.mbtn,.sbtn,.dbtn,.card){transition:none}}
 .card.bad-end{border-color:var(--bad);border-top-color:var(--bad);background:#FFFDFD}
 .card.ok-end{border-color:var(--ok);border-top-color:var(--ok)}
 
 .cstep{font:700 11px/1.15 var(--f);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
-.card h3{margin:1px 0 0;font:700 18px/1.2 var(--fd);color:var(--ink)}
-.cards.cols-5 .card h3{font-size:19.5px}
+.card h2{margin:1px 0 0;font:700 18px/1.2 var(--fd);color:var(--ink)}
+.cards.cols-5 .card h2{font-size:19.5px}
 .card .cbody{margin:0;font-size:14.8px;line-height:1.4;color:#24353F}
 .cards.cols-5 .card .cbody{font-size:16px;line-height:1.43}
 
@@ -130,12 +136,14 @@ a{color:var(--agent-t)}
   .rail{display:none}
   .cards{grid-template-columns:1fr !important;gap:10px}
   .card{padding:14px 15px !important}
-  .card.downstream{opacity:.68}
+  .risklinks a,.dtag{padding-block:6px;min-height:32px;font-size:14px}
+  .sbtn,.dbtn{min-height:36px}
   .foot{flex-direction:column;gap:8px}
   .foot small{text-align:left}
 }
 </style>
 
+<main>
 <div id="stage">
   <div id="canvas">
     <header class="hdr">
@@ -143,15 +151,15 @@ a{color:var(--agent-t)}
         <h1 id="title">How an error or misinterpretation reaches print</h1>
         <p class="sub" id="sub"></p>
       </div>
-      <div class="modes" role="tablist" aria-label="View mode">
-        <button type="button" class="mbtn" role="tab" id="tab-paper" data-mode="paper" aria-selected="true">1 · Into the paper (7 cases)</button>
-        <button type="button" class="mbtn" role="tab" id="tab-deskill" data-mode="deskill" aria-selected="false">2 · Into deskilling (5 tracks)</button>
+      <div class="modes" role="group" aria-label="View mode">
+        <button type="button" class="mbtn" id="tab-paper" data-mode="paper" aria-pressed="true">1 · Into the paper (7 cases)</button>
+        <button type="button" class="mbtn" id="tab-deskill" data-mode="deskill" aria-pressed="false">2 · Into deskilling (5 tracks)</button>
       </div>
     </header>
 
     <div class="ctls">
-      <div class="crow" id="scenarios"></div>
-      <div class="crow" id="steps"></div>
+      <div class="crow" id="scenarios" role="group" aria-label="Choose an example"></div>
+      <div class="crow" id="steps" role="group" aria-label="Lab defences"></div>
     </div>
 
     <div class="rail" aria-hidden="true"><svg id="rail-svg" viewBox="0 0 1536 28" preserveAspectRatio="none"></svg></div>
@@ -178,6 +186,7 @@ a{color:var(--agent-t)}
     <p class="backline">Can be used standalone, read alongside the <a href="essay.html">introductory essay</a>, or explored with the full <a href="index.html">Agent Risk Atlas (54 risks &amp; 25 defences)</a>.</p>
   </section>
 </div>
+</main>
 
 <script>
 const DATA = /*__DATA__*/null;
@@ -216,7 +225,7 @@ document.getElementById('reflist').innerHTML = DATA.refs
   .join('');
 
 function defTags(ids){
-  return `<div class="dtags">${ids.map(id => `<span class="dtag">${esc(STANDALONE_DEF[id] || DEF[id].name)}</span>`).join('')}</div>`;
+  return `<div class="dtags">${ids.map(id => `<a class="dtag" href="index.html#${id}">${esc(STANDALONE_DEF[id] || DEF[id].name)}</a>`).join('')}</div>`;
 }
 
 function drawRail(ncols, stopCard, stopKind, checksPassNode){
@@ -292,8 +301,9 @@ function renderPaper(){
   /* Card 1: Origin */
   html += `<article class="card" style="--cc:var(--agent)">
     <div class="cstep">1 · The agent's output</div>
-    <h3>${esc(item.origin.title)}</h3>
+    <h2>${esc(item.origin.title)}</h2>
     <p class="cbody">${esc(item.origin.text)}</p>
+    <div class="risklinks">${item.origin.risks.map(id => `<a href="index.html#${id}">${id} · ${esc(R[id].name)}&nbsp;→</a>`).join('')}</div>
     <div class="gate quiet"><span class="glab">Looks clean on screen</span><span>Fluent prose or normal-looking numbers leave the step ready to pass on.</span></div>
   </article>`;
 
@@ -329,7 +339,7 @@ function renderPaper(){
 
     html += `<article class="card ${isStop ? 'stopped-here' : ''} ${isDown ? 'downstream' : ''}" style="--cc:${layerMeta[gi].col};${isStop ? `--sc:${KIND_COL[g.catch.kind]}` : ''}">
       <div class="cstep">${esc(layerMeta[gi].label)}</div>
-      <h3>${esc(g.open_title)}</h3>
+      <h2>${esc(g.open_title)}</h2>
       <p class="cbody">${esc(g.open_text)}</p>
       ${gateBox}
     </article>`;
@@ -339,7 +349,7 @@ function renderPaper(){
   const revDown = stopGate >= 0;
   html += `<article class="card ${revDown ? 'downstream' : ''}" style="--cc:var(--review)">
     <div class="cstep">5 · Peer review</div>
-    <h3>${esc(item.review.open_title)}</h3>
+    <h2>${esc(item.review.open_title)}</h2>
     <p class="cbody">${esc(item.review.open_text)}</p>
     ${revDown
       ? `<div class="gate quiet"><span class="glab">Fixed before submission</span><span>Caught inside the lab — referees never have to guess.</span></div>`
@@ -350,13 +360,13 @@ function renderPaper(){
   if (stopGate < 0){
     html += `<article class="card bad-end">
       <div class="cstep">6 · In print</div>
-      <h3>Enters the literature</h3>
+      <h2>Enters the literature</h2>
       <div class="end-bad"><b>Published claim</b>${esc(item.paper_claim.bad)}</div>
     </article>`;
   } else {
     html += `<article class="card ok-end">
       <div class="cstep">6 · Before submission</div>
-      <h3>Caught in time</h3>
+      <h2>Caught in time</h2>
       <div class="end-ok"><b>Protected result</b>${esc(item.paper_claim.saved)}
         <div class="end-was"><b>Without that gate:</b> ${esc(item.paper_claim.bad)}</div>
       </div>
@@ -412,7 +422,7 @@ function renderDeskill(){
   /* Card 1: Rational shortcut */
   html += `<article class="card" style="--cc:var(--agent)">
     <div class="cstep">1 · Rational shortcut (Week 1)</div>
-    <h3>${esc(item.shortcut.title)}</h3>
+    <h2>${esc(item.shortcut.title)}</h2>
     <p class="cbody">${esc(item.shortcut.text)}</p>
     <div class="gate quiet"><span class="glab">Why everyone starts here</span><span>Delegating saves real hours, and nine times out of ten the output looks solid.</span></div>
   </article>`;
@@ -420,7 +430,7 @@ function renderDeskill(){
   /* Card 2: With automated checks */
   html += `<article class="card" style="--cc:var(--loop)">
     <div class="cstep">2 · With automated checks</div>
-    <h3>${esc(item.checks_trap.title)}</h3>
+    <h2>${esc(item.checks_trap.title)}</h2>
     <p class="cbody">${esc(item.checks_trap.text)}</p>
     ${checksOn
       ? `<div class="gate checks-note"><span class="glab">Automated checks active — skill still idle</span><span>Agent checks protect this paper, while cleaner runs make passive approval feel even safer.</span></div>`
@@ -431,7 +441,7 @@ function renderDeskill(){
   const c3Stop = stopCard === 2;
   html += `<article class="card ${c3Stop ? 'stopped-here' : ''}" style="--cc:var(--you-now);${c3Stop ? `--sc:${KIND_COL[stopBreak.kind]}` : ''}">
     <div class="cstep">3 · Comfort trap (in the moment)</div>
-    <h3>${esc(item.comfort.open_title)}</h3>
+    <h2>${esc(item.comfort.open_title)}</h2>
     <p class="cbody">${esc(item.comfort.open_text)}</p>
     ${c3Stop
       ? `<div class="gate stop-${stopBreak.kind}">
@@ -449,7 +459,7 @@ function renderDeskill(){
   const c4Down = stopCard === 2;
   html += `<article class="card ${c4Stop ? 'stopped-here' : ''} ${c4Down ? 'downstream' : ''}" style="--cc:${item.erosion.break_here ? 'var(--team)' : 'var(--you-time)'};${c4Stop ? `--sc:${KIND_COL[stopBreak.kind]}` : ''}">
     <div class="cstep">4 · Quiet erosion (over months)</div>
-    <h3>${esc(item.erosion.open_title)}</h3>
+    <h2>${esc(item.erosion.open_title)}</h2>
     <p class="cbody">${esc(item.erosion.open_text)}</p>
     ${c4Stop
       ? `<div class="gate stop-${stopBreak.kind}">
@@ -466,13 +476,13 @@ function renderDeskill(){
   if (stopCard < 0){
     html += `<article class="card bad-end">
       <div class="cstep">5 · When the bill arrives</div>
-      <h3>Human gate goes hollow</h3>
+      <h2>Human gate goes hollow</h2>
       <div class="end-bad"><b>Consequence</b>${esc(item.crunch.bad)}</div>
     </article>`;
   } else {
     html += `<article class="card ok-end">
       <div class="cstep">5 · Across future projects</div>
-      <h3>Speed kept, edge intact</h3>
+      <h2>Speed kept, edge intact</h2>
       <div class="end-ok"><b>What stays with you</b>${esc(item.crunch.saved)}
         <div class="end-was"><b>Without that habit:</b> ${esc(item.crunch.bad)}</div>
       </div>
@@ -500,18 +510,21 @@ function renderDeskill(){
 function syncHash(){
   const list = mode === 'paper' ? P.paper : P.deskill;
   const slug = list[idx] ? list[idx].id : idx + 1;
-  history.replaceState(null, '', `#${mode}/${slug}/${step}`);
+  try { history.replaceState(null, '', `#${mode}/${slug}/${step}`); }
+  catch { /* Local viewers may restrict updates to the address bar. */ }
 }
 
 function fromHash(){
-  const h = decodeURIComponent(location.hash.slice(1));
+  mode = 'paper'; idx = 0; step = 0;
+  let h;
+  try { h = decodeURIComponent(location.hash.slice(1)); } catch { return; }
   if (!h) return;
   if (h === 'paper' || h === 'deskill'){ mode = h; idx = 0; return; }
   const old = h.match(/^p(\d)s(\d)$/);
   if (old){
     const oldMap = {1: 0, 2: 2, 3: 5, 4: 1};
     mode = 'paper';
-    idx = oldMap[+old[1]] !== undefined ? oldMap[+old[1]] : Math.min(+old[1] - 1, P.paper.length - 1);
+    idx = oldMap[+old[1]] !== undefined ? oldMap[+old[1]] : Math.max(0, Math.min(+old[1] - 1, P.paper.length - 1));
     step = Math.min(+old[2], 3);
     return;
   }
@@ -521,15 +534,21 @@ function fromHash(){
     const list = mode === 'paper' ? P.paper : P.deskill;
     if (parts[1]){
       const found = list.findIndex(x => x.id === parts[1]);
-      idx = found >= 0 ? found : Math.max(0, Math.min((+parts[1] || 1) - 1, list.length - 1));
+      idx = found >= 0 ? found : Math.max(0, Math.min(Math.trunc(+parts[1] || 1) - 1, list.length - 1));
     }
-    if (parts[2] !== undefined) step = Math.max(0, Math.min(+parts[2] || 0, 3));
+    if (parts[2] !== undefined) step = Math.max(0, Math.min(Math.trunc(+parts[2] || 0), 3));
   }
 }
 
 function render(){
-  document.querySelectorAll('.mbtn').forEach(b => b.setAttribute('aria-selected', String(b.dataset.mode === mode)));
+  const focused = document.activeElement;
+  document.querySelectorAll('.mbtn').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === mode)));
   if (mode === 'paper') renderPaper(); else renderDeskill();
+  // Rebuilding the two rows replaces the focused button. Keep keyboard users on their choice.
+  if (focused.matches('[data-idx],[data-step]')){
+    const target = focused.hasAttribute('data-idx') ? '.sbtn' : '.dbtn';
+    document.querySelector(target + '[aria-pressed="true"]').focus({preventScroll:true});
+  }
 }
 
 function fit(){
@@ -556,7 +575,7 @@ document.addEventListener('click', e => {
 });
 
 document.addEventListener('keydown', e => {
-  if (e.target.closest('input,textarea')) return;
+  if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || e.target.closest('input,textarea,select,[contenteditable]')) return;
   const list = mode === 'paper' ? P.paper : P.deskill;
   if (e.key === '1'){ mode = 'paper'; idx = 0; render(); syncHash(); fit(); }
   else if (e.key === '2'){ mode = 'deskill'; idx = 0; render(); syncHash(); fit(); }

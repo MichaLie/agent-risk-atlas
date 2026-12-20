@@ -28,7 +28,11 @@ The example requests are written in plain words, so adapt them to your own work.
 
 ## Finding your way
 
-Click a risk or a defence to highlight it. Press Esc or click on empty space to clear it, and use the arrow keys to move from risk to risk. You can also link to a single risk, for example [#B5](https://michalie.github.io/agent-risk-atlas/#B5).
+The poster opens by default on a laptop or projector. Choose **Card view** for larger type and controls. Phones open in cards. **Filters** takes you to the groups of risks and defences. Switching views keeps the current selection.
+
+Open a risk or defence and copy the address to share it. For example, [B5 · Wrong replicate unit](https://michalie.github.io/agent-risk-atlas/#B5) links to the [Wells as replicates example](https://michalie.github.io/agent-risk-atlas/paths.html#paper/replicates/0) and a single-cell case in Life Science Benchmarks. In the example, select **+ You think first** and follow **Write the brief** to see which other risks that defence covers.
+
+Left and right arrows step through risks on the poster or through the current group in cards. Press Esc to clear your selection. On the poster, you can also click empty space.
 
 An [introductory essay](https://michalie.github.io/agent-risk-atlas/essay.html) walks through the main argument and five practical habits in ~10 minutes. A standalone companion page follows seven example errors through checks and peer review [into print](https://michalie.github.io/agent-risk-atlas/paths.html#paper), and five skill tracks [into deskilling](https://michalie.github.io/agent-risk-atlas/paths.html#deskill), as you switch on the groups of defences.
 
@@ -46,6 +50,8 @@ Please tell me. [Open an issue](https://github.com/MichaLie/agent-risk-atlas/iss
 
 I drafted the atlas with AI agents (Claude, by Anthropic), then checked and edited it myself. Three of the cited works have authors at Anthropic: the study on analysts following an agent's suggestions (F1, G7), the study on skill formation (G2) and ImpossibleBench (C6).
 
+OpenAI Codex helped update navigation and test the interface for version 1.13. The risks, defences, examples and sources are unchanged from 1.12. Links to other guides are for further reading.
+
 ## Reusing or changing it
 
 You are welcome to reuse and adapt it under the licence below. The content is in `data/` as plain YAML files. `build.py` checks them and writes the pages into `docs/`:
@@ -55,11 +61,13 @@ pip install -r requirements.txt
 python3 build.py
 ```
 
+For an optional browser check, run `node tests/navigation.cjs` after building, with Playwright and its Chromium browser installed. Add `firefox` or `webkit` to test those browsers. These checks use the local pages and work offline.
+
 Risk IDs stay fixed from version 1.0. If a risk is removed, its ID is not reused.
 
 ## Citing
 
-Liegertová M. *Agent Risk Atlas*, version 1.12. 2026. https://github.com/MichaLie/agent-risk-atlas
+Liegertová M. *Agent Risk Atlas*, version 1.13. 2026. https://github.com/MichaLie/agent-risk-atlas
 
 ## Licence
 
