@@ -1,6 +1,6 @@
 # Reference list. The build numbers these in order of first use, so never write numbers yourself.
 # kind: source (a published work; give url) · observation (the author's first-hand observation) · proposal (reasoned, not yet observed or measured)
-# Every source below was checked against Crossref, arXiv or the publisher's page between 7 Nov and 11 Dec 2026.
+# Every source below was checked against Crossref, arXiv or the publisher's page between 7 Nov and 25 Dec 2026.
 
 obs-practice: {kind: observation, text: "Author's observation from building agentic research workflows, 2023–2026."}
 obs-genomics: {kind: observation, text: "Author's observation in a multi-agent genomics project (autonomous AI researcher plus orchestrator agent), 2026."}
@@ -106,3 +106,5 @@ defokue2026: {kind: source, text: "Defokue F, Hongler C. The Vase Test: when hon
 luo2026ai4sci: {kind: source, text: "Luo G, et al. AI4Sci-Bench: end-to-end science tasks for AI agents. arXiv:2612.13502 (2026, preprint).", url: "https://arxiv.org/abs/2612.13502"}
 wei2026: {kind: source, text: "Wei Y, et al. Second opinions or echoes? Measuring shared errors across LLM peer review stages. arXiv:2612.05742 (2026, preprint).", url: "https://arxiv.org/abs/2612.05742"}
 alizadeh2026: {kind: source, text: "Alizadeh M, et al. Evaluating human intervention to mitigate methodological homogenization in AI-assisted research. arXiv:2612.13140 (2026, preprint).", url: "https://arxiv.org/abs/2612.13140"}
+
+metr2026: {kind: source, text: "Rein D, Cooper Stickland A, Wijk H. Independent assessment of Anthropic's agent control and monitoring systems. METR report, 22 Dec 2026.", url: "https://metr.org/blog/2026-12-22-anthropic-control-assessment/"}

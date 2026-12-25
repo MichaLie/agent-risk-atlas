@@ -124,10 +124,10 @@
   name: "Silent data loss"
   type: C
   stage: analyze
-  looks_like: "Unmapped IDs, spreadsheet-mangled gene names, filtered rows or dropped samples, never reported."
-  refs: [ziemann2016, proposal]
+  looks_like: "Unmapped IDs, spreadsheet-mangled gene names, filtered rows, dropped samples, or records silently dropped against instructions, never reported."
+  refs: [ziemann2016, metr2026]
   defences: [declare, controls]
-  example: "After each step, tell me how many samples and rows were kept, how many were lost, and why."
+  example: "After each step, run a script to count rows, samples and non-empty key fields before and after, and list everything dropped or emptied."
 - id: C4
   name: "Picked by the result"
   type: C
@@ -292,7 +292,7 @@
   type: F
   stage: audit
   looks_like: "Confident sign-off while silent defects slip through; you check less after a run of clean results."
-  refs: [dissanayake2026, parasuraman2010, ye2026]
+  refs: [dissanayake2026, parasuraman2010, ye2026, metr2026]
   defences: [predict, rerun]
   example_from: predict
 - id: F3
