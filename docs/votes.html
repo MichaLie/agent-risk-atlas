@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Try a nine-model vote on 8,340 abstracts. How many papers would you read, and which might you miss?">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://michalie.github.io/agent-risk-atlas/votes.html">
+<meta property="og:title" content="Outvoted · Agent Risk Atlas">
+<meta property="og:description" content="Try a nine-model vote on 8,340 abstracts. How many papers would you read, and which might you miss?">
+<meta property="og:image" content="https://michalie.github.io/agent-risk-atlas/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<title>Outvoted · Agent Risk Atlas</title>
+<style>
+:root{color-scheme:light;--ink:#13232b;--sub:#475d65;--sea:#176e6b;--red:#a3352d;--rule:#d6e0e0;--cool:#f3f7f6;--grey:#526772;--gold:#865308}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:white;font:17px/1.49 Aptos,"Segoe UI","Helvetica Neue",Arial,sans-serif}
+main{max-width:930px;margin:auto;padding:28px 34px 58px}
+header,.filters,.labels,.choice{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding-bottom:14px;border-bottom:1px solid var(--rule);color:var(--sub);font-size:15px}
+header strong{font-size:17px;color:var(--ink)}
+header strong:before{content:"";background:var(--red);margin-right:9px;display:inline-block;width:5px;height:16px;vertical-align:-2px;border-radius:1px}
+a{color:var(--sea);text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid #126c8d;outline-offset:3px}
+h1,h2,h3{font-family:"Aptos Display",Aptos,"Helvetica Neue",Arial,sans-serif;line-height:1.1;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(35px,5.1vw,49px);margin:7px 0 12px;letter-spacing:-.036em}
+h2{font-size:clamp(25px,3vw,31px);margin:7px 0 10px}
+.question{font-size:21px;margin:0 0 8px}
+p{margin:8px 0 12px;text-wrap:pretty}
+.kicker{font-size:13px;font-weight:700;letter-spacing:.065em;text-transform:uppercase;color:var(--red);margin:25px 0 3px}
+.lede{font-size:clamp(19px,2.4vw,22px);line-height:1.37;margin-bottom:18px}
+.small,footer,details{font-size:15px;color:var(--sub)}
+blockquote{font-size:18px;margin:15px 0;padding:4px 0 4px 17px;border-left:4px solid var(--sea)}
+.case{padding:21px 23px 12px;background:var(--cool);border-radius:11px;margin:20px 0 16px}
+.case p{margin:6px 0}
+.filters{padding:8px 0 15px;border-bottom:1px solid #cddcda;gap:10px 24px}
+.choice{gap:4px;justify-content:flex-start}
+button,select{background:white;border:1px solid #687f7e;border-radius:6px;padding:8px 12px;color:var(--ink);font-family:inherit;font-weight:600;font-size:16px;line-height:1.2;min-height:42px;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+label{font-size:15px;font-weight:600}
+select{margin-left:7px}
+.labels{margin-top:16px;gap:2px 14px;align-items:baseline}
+.bar,.labels,.stats,table{font-variant-numeric:tabular-nums}
+.labels strong{font-size:18px}
+.bar{overflow:hidden;display:flex;height:24px;border-radius:4px;margin:10px 0 14px;background:#d7e2e1}
+.bar span{display:block}
+.bar .kept,.pin.kept{background:var(--sea)}
+.bar .lost,.pin.lost{background:repeating-linear-gradient(130deg,var(--red),var(--red) 5px,#be4b42 5px,#be4b42 8px)}
+.bar .unseen,.pin.unseen{background:var(--grey)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stats strong{font-size:29px;letter-spacing:-.03em;line-height:1.12}
+.stats div{font-size:16px;line-height:1.25}
+.stats span:last-child{display:block;padding-top:4px}
+.pin{display:inline-block;width:12px;height:12px;margin:0 8px 3px 0;border-radius:2px}
+.stats div:nth-child(2) strong{color:var(--red)}
+.outcome{padding:12px 0 4px;border-top:1px solid #cddcda;margin-top:16px}
+.outcome p{margin:1px 0 5px}
+summary{cursor:pointer;font-weight:600;color:var(--sea);padding:10px 0}
+details[open] summary{color:var(--ink)}
+table{width:100%;border-collapse:collapse;font-size:15px;margin-top:6px}
+caption{text-align:left;color:var(--ink);font-weight:600}
+th,td{text-align:right;border-bottom:1px solid var(--rule);padding:4px 7px}
+th:first-child,td:first-child{text-align:left}
+td:last-child{font-weight:600}
+section{padding-top:2px;margin-top:24px;border-top:1px solid var(--rule)}
+
+
+
+
+
+#work,#copies{scroll-margin-top:18px}
+details p:last-child{margin-bottom:12px}
+.case details{border-top:1px solid #cddcda;margin-top:8px}
+.case h2{line-height:1.25}
+.small,details,footer{overflow-wrap:anywhere}
+code{font-size:.92em}
+#delta{font-weight:600}
+footer{border-top:1px solid var(--rule);padding-top:8px;margin-top:23px}
+@media(max-width:670px){
+ main{padding:17px 18px 35px}header{gap:4px 13px}body{font-size:16px}
+ .case{padding:15px 15px 8px}.kicker{font-size:12px}
+ .labels strong{font-size:17px}.stats{grid-template-columns:1fr;gap:9px}
+ .stats div{display:grid;grid-template-columns:18px 64px 1fr;align-items:center;font-size:15px}
+ .stats strong{font-size:22px}.stats span:last-child{padding:0}.pin{margin:0}
+
+ select,button{min-height:44px}button{flex:auto}.choice{width:100%}
+ label{display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%}select{max-width:55%;margin:0;padding:6px}
+ th,td{font-size:14px;padding:5px 3px}
+}
+@media print{main{padding:0}body{font-size:11pt}details:not([open]){display:none}.case,blockquote{break-inside:avoid}*{print-color-adjust:exact}a{text-decoration:none}h2,h3{break-after:avoid}}
+</style>
+
+<main>
+<header><strong><a href="index.html">Agent Risk Atlas</a> <span class="small">v1.15</span></strong>
+<span><a href="#votes">Voting exercise</a> &nbsp;·&nbsp; <a href="#copies">Count the checks</a></span></header>
+<p class="kicker"><a href="index.html#E7">E7</a> &nbsp; / &nbsp; The checks &nbsp; / &nbsp; Audit</p>
+<h1>Outvoted</h1>
+<p class="lede">Eight models vote to drop a paper. One would keep it. In a long-COVID review, that split occurred on 752 abstracts. Human reviewers sent <strong>186 of them</strong> on to full-text review.</p>
+<p>Even when nine models work separately, a vote can discard a useful warning. Change the threshold, then switch to full texts. Which papers would still be missed if a single vote were enough?</p>
+<noscript><p>Turn on JavaScript to change the vote threshold. The majority results and the one-vote comparison are below.</p></noscript>
+<div class="case" id="votes" hidden>
+<h2 class="question">How many votes should a paper need?</h2>
+<div class="filters">
+<div class="choice" role="group" aria-label="Screening stage">
+<button type="button" aria-pressed="true" id="abstract">Abstracts</button>
+<button type="button" aria-pressed="false" id="full">Full texts</button>
+</div>
+<label for="cut">Votes to keep
+<select id="cut">
+<option value="1">1 or more</option><option value="2">2 or more</option>
+<option value="3">3 or more</option><option value="4">4 or more</option>
+<option value="5" selected>5 · Majority</option>
+<option value="6">6 or more</option><option value="7">7 or more</option>
+<option value="8">8 or more</option><option value="9">9 · Unanimous</option>
+</select></label>
+</div>
+<div aria-live="polite" aria-atomic="true">
+<div class="labels"><strong id="population"></strong><span id="rate"></span></div>
+<div class="bar" aria-hidden="true"><span class="kept"></span><span class="lost"></span><span class="unseen"></span></div>
+<div class="stats">
+<div><span class="pin kept"></span><strong id="kept"></strong><span>Kept by the panel</span></div>
+<div><span class="pin lost"></span><strong id="lost"></strong><span>Had support but lost the vote</span></div>
+<div><span class="pin unseen"></span><strong id="unseen"></strong><span>All nine voted to drop</span></div>
+</div>
+<div class="outcome"><p id="workload"></p>
+<p id="delta"></p>
+<p id="detail" class="small"></p></div>
+</div>
+<details><summary>See the counts and how to read them</summary>
+<p id="cohort"></p>
+<table><caption id="caption">Decisions by number of votes to keep</caption>
+<thead><tr><th scope="col">Votes</th><th scope="col">Records</th><th scope="col">People kept</th><th scope="col">Panel</th></tr></thead>
+<tbody id="rows"></tbody></table>
+<p>The Atlas recovers the human count at each vote split by multiplying its size by the proportion people kept and rounding to the nearest whole record. The coloured bar covers the records people kept. The total below it counts every record the panel would keep, including those people dropped. The study did not measure reading time.</p>
+<p>Source tables from Armer and colleagues, release 1.0.0, using the nine-model rows labelled <code>all_models_excl_nano</code>. <a href="https://github.com/Chasearmer/signal-guided-oversight/blob/v1.0.0/analysis/s2_combining_model_outputs/s1_ensembles/processed_data/abstract_screening_vote_split_summary.csv">Abstracts</a> · <a href="https://github.com/Chasearmer/signal-guided-oversight/blob/v1.0.0/analysis/s2_combining_model_outputs/s1_ensembles/processed_data/full_text_screening_vote_split_summary.csv">Full texts</a> · <a href="https://github.com/Chasearmer/signal-guided-oversight/blob/v1.0.0/analysis/s2_combining_model_outputs/s1_ensembles/processing/run_part2_analyses.py#L113-L145">Counting code</a></p>
+</details>
+</div>
+<p class="small"><strong>One retrospective comparison.</strong> Nine OpenAI models screened records from <a href="https://doi.org/10.64898/2026.12.15.774295">one long-COVID review</a>. Human decisions are the reference at each stage. An abstract can advance and still be excluded later. The full-text figures cover only the 647 of 1,010 papers for which all nine models returned decisions.</p>
+
+<section id="work">
+<h2>What would a second look cost?</h2>
+<p>People advanced 1,407 abstracts. A majority would keep 601. Another <strong>444 had some support</strong> but lost the vote. Sending every abstract with at least one supporter for a second look would recover those 444 at the cost of checking <strong>1,501 extra abstracts</strong>. It would still miss the 362 that all nine voted to drop.</p>
+<blockquote>Save the evidence behind each disputed decision. Show me how many extra records I would need to check at each threshold. Let me resolve the disputes. Draw a sample of unanimous exclusions for a separate check.</blockquote>
+<p><strong>Try it with your team.</strong> Include a clearly eligible paper and a plausible near miss in a test set. Have each reviewer decide before seeing the others’ answers. If one reviewer spots the eligible paper, can the person making the decision still see why?</p>
+<details><summary>Did the vote beat the best individual reviewer?</summary>
+<p>Compare the panel with the member that had the highest F1 score at each stage, identified after seeing the results. F1 combines precision and recall. This comparison counts decisions that changed, so the numbers differ from the 444 above.</p>
+<p>At the majority threshold the panel dropped 184 abstracts that member correctly kept and recovered 20 it missed. That’s <strong>164 fewer</strong> of the abstracts people advanced. At full text the panel dropped 5 and recovered 15, keeping <strong>10 more</strong> of the papers people included. The two samples and tasks differ.</p>
+<p><a href="https://doi.org/10.64898/2026.12.15.774295">Armer et al., Fig. 6</a> · <a href="https://github.com/Chasearmer/signal-guided-oversight/blob/v1.0.0/paper/supplement/build/supplement.md#s21-ensembles">Supplement §S2.1</a> · <a href="https://github.com/Chasearmer/signal-guided-oversight/blob/v1.0.0/analysis/s2_combining_model_outputs/s1_ensembles/processed_data/screening_ensemble_contested_flip_analysis.csv">Paired changes</a></p>
+</details>
+<details><summary>Can you use confidence to decide what to check?</summary>
+<p>In a sample of 300 abstracts, the 164 lowest-confidence GPT-5 decisions contained 35 of its 38 disagreements with people. Confidence pointed the other way for several smaller models and was weak at full text. Nobody timed reviewers. Before using a cutoff, test it locally and sample the cases it sets aside.</p>
+<p><a href="index.html#H4">H4 · Generation outscales checking</a> remains open. See <a href="https://doi.org/10.64898/2026.12.15.774295">Armer et al., pp. 15, 20 and 24</a> and <a href="https://arxiv.org/abs/2612.41276">Fakhreddine on the errors a limited audit can miss</a>.</p>
+</details>
+<details><summary>What if the panel is checking a calculation?</summary>
+<p>In synthetic engineering reports, one reviewer identified 58 difficult faults that neither colleague named. A three-model panel omitted 48 of those diagnoses. It abstained on 26 of these reports and released 22. It also raised fewer false alarms than that reviewer. <a href="https://arxiv.org/html/2612.06170v1#S6.SS4">Yang and Wang, §6.4 and Supplement S2</a></p>
+</details>
+<p class="small">Compare <a href="index.html#E2">E2 · Shared blind spots</a>, where reviewers miss the same thing, and <a href="index.html#E6">E6 · Talked into agreement</a>, where discussion changes the verdict.</p>
+</section>
+
+<section id="copies">
+<p class="kicker"><a href="index.html#E8">E8</a> &nbsp; / &nbsp; The checks &nbsp; / &nbsp; Hand off</p>
+<h2>One result counted three times</h2>
+<p class="lede">Three agents report that a sample passed quality control. Only one opened the results file. The others passed along its note. How many checks took place?</p>
+<p><strong>Teaching scenario.</strong> Now a fourth agent recalculates the result from the raw file. A colleague repeats the measurement on an independent biological sample. Which step can catch a coding mistake? Which one changes the sample size?</p>
+<details><summary>Compare your answer</summary>
+<p>The first three reports contain one check. The recalculation can catch a coding mistake, but it uses the same observations. Only the new biological sample adds a replicate. Compare <a href="index.html#B5">B5 · Wrong replicate unit</a>.</p>
+</details>
+<blockquote>Record each result once with its file and run. Point each copy back to that entry without restating the value. Show recalculations on the same data separately from evidence from independent samples.</blockquote>
+<p class="small">The studies below tested parts of this scenario. The laboratory example and the prompt are teaching proposals.</p>
+<details><summary>What did the experiments show?</summary>
+<p>In a synthetic sensor task, repeated readings pushed models towards stopping early even when every copy named its source. Stating the value once and referring back by ID avoided that error. The main outcome was inferred from reported probabilities. Directly requested decisions differed. <a href="https://arxiv.org/html/2612.15557v1">Gao et al., Tables 2–3 and §§4–5</a></p>
+<p>In scripted discussions, repeating facts everyone already knew hurt performance. Repeating a fact held by just one agent helped. Unrelated filler also hurt one of the two models. <a href="https://arxiv.org/html/2612.24280v1">Huang et al., Appendix A.6</a></p>
+<p>A colleague’s wrong note reduced how often agents checked the data. The pooled result covered nine synthetic claims with permission to quote archived results. Two software tasks showed no such effect. <a href="https://arxiv.org/html/2612.43858v1">Chen et al., §§4–5</a></p>
+</details>
+</section>
+<footer><p>All cited studies were preprints at the time of this update. The Atlas calculated the vote totals from the authors’ released tables.</p>
+<p><a href="index.html#E7">Back to Outvoted</a> &nbsp;·&nbsp; <a href="index.html#E8">Back to One result counted three times</a> &nbsp;·&nbsp; <a href="#votes">Try another threshold</a></p></footer>
+</main>
+<script>
+(() => {
+  const votes = {"abstract": {"records": [5816, 752, 290, 224, 235, 217, 233, 229, 222, 122], "human": [362, 186, 88, 72, 98, 102, 123, 144, 139, 93]}, "full": {"records": [80, 75, 61, 38, 49, 28, 54, 92, 110, 60], "human": [2, 5, 8, 11, 16, 11, 27, 58, 81, 42]}};
+  const stages = {
+    abstract: {
+      label:'abstracts', action:'advanced', verb:'advance',
+      note:'The human reviewers advanced 1,407 of 8,340 abstracts to full text.',
+      ...votes.abstract
+    },
+    full: {
+      label:'full texts', action:'included', verb:'include',
+      note:'All nine models returned a decision on 647 of the 1,010 full texts. Human reviewers included 261 of those 647 under the study’s scoring rules.',
+      ...votes.full
+    }
+  };
+  const id = name => document.getElementById(name);
+  const sum = (a, start=0, stop=10) => a.slice(start,stop).reduce((x,y)=>x+y,0);
+  const fmt = n => n.toLocaleString('en-US');
+  const write = (target, value) => { id(target).textContent = value; };
+  let current = 'abstract';
+  function draw(){
+    const data = stages[current], k = Number(id('cut').value);
+    const total = sum(data.human), retained = sum(data.human,k);
+    const n = sum(data.records,k), change = n - sum(data.records,5);
+    const difference = retained - sum(data.human,5);
+    const lost = sum(data.human,1,k), unseen = data.human[0];
+    for (const stage of Object.keys(stages)) id(stage).setAttribute('aria-pressed',String(stage===current));
+    write('population','Of the '+fmt(total)+' '+data.label+' people '+data.action);
+    write('rate',(retained*100/total).toFixed(1)+'% retained');
+    for(const [key,val] of Object.entries({kept:retained,lost,unseen})){
+      write(key,fmt(val));
+      document.querySelector('#votes .bar .'+key).style.width = val*100/total+'%';
+    }
+    write('workload','The panel would '+data.verb+' '+fmt(n)+' of '+fmt(sum(data.records))+' '+data.label+' in total.');
+    write('delta', k === 5
+      ? 'A simple majority needs five of the nine votes.'
+      : 'If you check every record that passes, that’s '+fmt(Math.abs(change))+(change>0?' more ':' fewer ')+data.label+' than with a majority.');
+    write('detail', k === 5
+      ? 'Try one vote. How many more records would you have to check?'
+      : 'Among the '+data.label+' people '+data.action+', the panel would keep '+fmt(Math.abs(difference))+(difference>0?' more.':' fewer.'));
+    write('cohort',data.note);
+    id('rows').replaceChildren(...data.records.map((count,i) => {
+      const tr = document.createElement('tr');
+      [i,fmt(count),fmt(data.human[i]),i>=k?'Keep':'Drop'].forEach((value,j) => {
+        const cell = document.createElement(j?'td':'th');
+        if(!j) cell.scope='row';
+        cell.textContent=value;
+        tr.appendChild(cell);
+      });
+      return tr;
+    }));
+  }
+  for(const key of Object.keys(stages)) id(key).addEventListener('click',()=>{current=key;draw();});
+  id('cut').addEventListener('change',draw);
+  draw();
+  id('votes').hidden = false;
+})();
+</script>
+
+</html>

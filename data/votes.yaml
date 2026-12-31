@@ -1,0 +1,10 @@
+# Armer et al., release v1.0.0, all_models_excl_nano. Zero through nine votes to keep.
+# https://github.com/Chasearmer/signal-guided-oversight/tree/v1.0.0/analysis/s2_combining_model_outputs/s1_ensembles/processed_data
+# For each row in the two *_vote_split_summary.csv files, records = n_items
+# and human = round(n_items * positive_rate). People made the reference decision.
+abstract:
+  records: [5816, 752, 290, 224, 235, 217, 233, 229, 222, 122]
+  human:   [362, 186, 88, 72, 98, 102, 123, 144, 139, 93]
+full:
+  records: [80, 75, 61, 38, 49, 28, 54, 92, 110, 60]
+  human:   [2, 5, 8, 11, 16, 11, 27, 58, 81, 42]

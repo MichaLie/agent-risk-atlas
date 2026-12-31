@@ -35,7 +35,7 @@ button:focus-visible{position:relative;z-index:5}
 
 #stage{position:relative;width:100%;overflow:hidden}
 #canvas{position:absolute;top:0;left:0;width:1600px;height:900px;transform-origin:0 0;background:var(--wall);
-  display:grid;grid-template-rows:54px auto auto auto minmax(0,1fr);gap:8px;padding:15px 34px 10px}
+  display:grid;grid-template-rows:54px auto auto auto minmax(0,1fr);gap:7px;padding:13px 34px 8px}
 
 header.top{display:flex;justify-content:space-between;align-items:flex-start;gap:24px}
 header.top h1{font:700 30px/1 var(--fd);margin:0;letter-spacing:-.01em}
@@ -83,7 +83,8 @@ header.top .navpill:hover{filter:brightness(.95);text-decoration:underline}
 .lane h3{position:relative;z-index:3;align-self:flex-start;margin:0;padding-right:6px;background:var(--kt);font:700 13.5px/1.3 var(--f);letter-spacing:.06em;text-transform:uppercase;color:var(--kd)}
 .lane h3 span{font:500 13px var(--f);letter-spacing:0;text-transform:none;color:var(--ink);margin-left:8px}
 .pills{display:flex;flex-wrap:wrap;gap:2px 4px}
-.pill{min-height:24px;position:relative;z-index:3;border:1.5px solid var(--k);background:#fff;border-radius:999px;padding:1px 9px;font-size:12.5px;cursor:pointer}
+.pill{min-height:24px;position:relative;z-index:3;border:1.5px solid var(--k);background:#fff;border-radius:999px;padding:1px 6px;font-size:12.5px;cursor:pointer}
+.strip.compact .pill{font-size:12px;padding-inline:5px}
 .ready .pill{transition:color .15s, border-color .15s, background .15s}
 .fade .pill:not(.on):not(.lit){color:#52656F;border-color:#CCD6DA}
 .fade .chip.on,.fade .pill.on{z-index:4}
@@ -97,13 +98,16 @@ header.top .navpill:hover{filter:brightness(.95);text-decoration:underline}
 
 /* caption */
 .cap{--capc:var(--rule);background:#fff;border:1px solid var(--rule);border-left:9px solid var(--capc);border-radius:10px;
-  padding:8px 20px 7px;display:grid;grid-template-columns:1.3fr 1fr;gap:32px;min-height:0;overflow:hidden;align-content:start}
+  padding:8px 20px 7px;display:grid;grid-template-columns:1.3fr 1fr;gap:32px;min-height:0;overflow:auto;align-content:start}
 .cap .lab{font:700 12px var(--f);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:2px 0 4px}
 .cap h3{margin:0 0 5px;font:700 21px/1.15 var(--fd)}
 .cap h3 small{font:600 13px var(--fm);color:var(--muted);margin-right:10px;vertical-align:1px}
 /* a selected defence: wider left column (what it is + the example), the risks it covers listed on the right */
 .cap.defcap{grid-template-columns:2.1fr 1fr}
 .cap .cov{display:grid;gap:4px;font-size:16px;line-height:1.3}
+/* A long list needs a second column to keep the links far enough apart. */
+.cap.defcap:has(.cov>div:nth-child(5)){grid-template-columns:1.5fr 1fr}
+.cap .cov:has(>div:nth-child(5)){grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px}
 .cap .cov b{font:600 13px var(--fm);color:var(--muted);margin-right:8px}
 .cap p{margin:0 0 5px;font-size:18px;line-height:1.32}
 .cap .meta{font-size:16px;color:var(--muted);line-height:1.35}
@@ -264,11 +268,11 @@ body.cards #mview{display:block}
     <p>Columns follow the research loop. Rows show who fails. Many are old failures that agents make faster and quieter. A question mark flags an open question where the author has yet to find a convincing defence.</p>
     <p>Choose a risk to see what protects you. A dark ring and dashed line point to a human failure that can let the error through. Choose a defence to see which risks it covers. Copy the page address to share your selection.</p>
     <p>Use the poster for a group discussion. Switch to cards for larger text and choose <b>Filters</b> to see a group. The left and right arrow keys move through risks on the poster or through the current group in cards. Esc clears the selection. On the poster, you can also click empty space.</p>
-    <p>Start with the essay <a href="essay.html">The Quiet Errors Inside Good-Looking Science</a>, follow seven errors <a href="paths.html#paper">into the paper</a> or see how five everyday shortcuts can lead to <a href="paths.html#deskill">deskilling</a>.</p>
+    <p>Start with the essay <a href="essay.html">The Quiet Errors Inside Good-Looking Science</a>, follow seven errors <a href="paths.html#paper">into the paper</a> or see how five everyday shortcuts can lead to <a href="paths.html#deskill">deskilling</a>. In the <a href="votes.html">voting exercise</a>, decide how many votes a paper should need to reach a human reviewer.</p>
   </section>
   <section>
     <h2>Example instructions</h2>
-    <p>Examples, in plain words, of what to ask your agent. Adapt them; none has been tested. Most ask the agent to show you something, because a rule in a file does not prove it was followed (E4). Two habits help all of them: ask the agent to put its questions together, and to wait for your answer when it asks for your prediction, choice or brief.</p>
+    <p>Examples, in plain words, of what to ask your agent. Adapt and test them in your own setting. Most ask the agent to show you something, because a rule in a file does not prove it was followed (E4). Two habits help all of them: ask the agent to put its questions together, and to wait for your answer when it asks for your prediction, choice or brief.</p>
     <div id="examples"></div>
   </section>
   <section>
@@ -338,13 +342,17 @@ function companion(id){
   const pair = companions[id];
   return pair ? ` <a class="companion" href="https://michalie.github.io/${pair[0]}" rel="noreferrer">${esc(pair[1])}&nbsp;↗</a>` : '';
 }
-const related = id => id === 'B5'
-  ? `<a class="companion" href="paths.html#paper/replicates/0">Follow the error into a paper&nbsp;→</a> ${companion(id)}`
-  : '';
+function related(id){
+  if (id === 'B5') return `<a class="companion" href="paths.html#paper/replicates/0">Follow the error into a paper&nbsp;→</a> ${companion(id)}`;
+  if (id === 'E7') return '<a class="companion" href="votes.html">Try the voting exercise&nbsp;→</a>';
+  if (id === 'E8') return '<a class="companion" href="votes.html#copies">Count the independent checks&nbsp;→</a>';
+  if (id === 'H4') return '<a class="companion" href="votes.html#work">Explore the review workload&nbsp;→</a>';
+  return '';
+}
 
 document.getElementById('reflist').innerHTML = REFS.map(r => `<li id="ref-${r.n}" value="${r.n}">${r.url ? `<a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.text)}</a>` : esc(r.text)}<span class="kind">${esc(r.kind)}</span></li>`).join('');
-document.getElementById('about').innerHTML = `A working map of how research with AI agents goes wrong, by ${esc(M.author)} (version ${esc(M.version)}, ${esc(M.date)}). It is one person's working map, incomplete and not an ELIXIR guideline, and it covers honest mistakes only. Agent-side failures are catalogued in more depth elsewhere<sup>[<a href="#ref-${DATA.cite.fei2026}">${DATA.cite.fei2026}</a>]</sup>; this atlas adds the human and team failures that let them through, and the defences. <b>Defences are the author's working practice; none has been tested in a study yet.</b> Three ideas behind them have support from experiments in other settings: adding a step before the AI's answer is shown, so that people follow wrong answers less often<sup>[<a href="#ref-${DATA.cite.bucinca2021}">${DATA.cite.bucinca2021}</a>]</sup>; making that answer quick to check<sup>[<a href="#ref-${DATA.cite.vasconcelos2023}">${DATA.cite.vasconcelos2023}</a>]</sup>; and keeping a real share of the creative work with the person: by their own timing writers took no longer, they reported higher satisfaction, and their stories were less uniform than when they only approved the AI's work<sup>[<a href="#ref-${DATA.cite.hosanagar2026}">${DATA.cite.hosanagar2026}</a>]</sup>.`;
-document.getElementById('howmade').textContent = 'How it was made: drafted and maintained with AI agents (Claude by Anthropic, Google Gemini, and OpenAI Codex), checked and edited by the author. Three cited works have Anthropic authors: the study on analysts following an agent’s lean (F1, G7), the study on skill formation (G2) and ImpossibleBench (C6). Every published source was checked against Crossref, arXiv or the publisher between 7 Nov and 25 Dec 2026; observations and proposals are labelled as such.';
+document.getElementById('about').innerHTML = `A working map of how research with AI agents goes wrong, by ${esc(M.author)} (version ${esc(M.version)}, ${esc(M.date)}). It is one person's working map, incomplete and not an ELIXIR guideline, and it covers honest mistakes only. Agent-side failures are catalogued in more depth elsewhere<sup>[<a href="#ref-${DATA.cite.fei2026}">${DATA.cite.fei2026}</a>]</sup>; this atlas adds the human and team failures that let them through, and the defences. <b>Defences come from the author's working practice. The Atlas prompts still need testing in research workflows.</b> Three ideas behind them have support from experiments in other settings: adding a step before the AI's answer is shown, so that people follow wrong answers less often<sup>[<a href="#ref-${DATA.cite.bucinca2021}">${DATA.cite.bucinca2021}</a>]</sup>; making that answer quick to check<sup>[<a href="#ref-${DATA.cite.vasconcelos2023}">${DATA.cite.vasconcelos2023}</a>]</sup>; and keeping a real share of the creative work with the person: by their own timing writers took no longer, they reported higher satisfaction, and their stories were less uniform than when they only approved the AI's work<sup>[<a href="#ref-${DATA.cite.hosanagar2026}">${DATA.cite.hosanagar2026}</a>]</sup>.`;
+document.getElementById('howmade').textContent = 'How it was made: drafted and maintained with AI agents (Claude by Anthropic, Google Gemini, and OpenAI Codex), checked and edited by the author. Three cited works have Anthropic authors: the study on analysts following an agent’s lean (F1, G7), the study on skill formation (G2) and ImpossibleBench (C6). Every published source was checked against Crossref, arXiv or the publisher between 7 Nov and 31 Dec 2026. Observations and proposals are labelled as such.';
 
 /* ---------- spotlight ---------- */
 const canvas = document.getElementById('canvas');
@@ -357,7 +365,7 @@ function defaultCaption(){
   cap.style.setProperty('--capc', 'var(--rule)');
   cap.innerHTML = `<div><p class="hint"><b>Click any risk</b> to see what protects against it and an example of what to ask your agent; where known, also the human failure that often lets it through. <b>Click a defence</b> to see what it covers and an example instruction for your agent. Esc or a click on empty space resets.</p>
     <p class="hint">Columns follow the research loop; each risk sits where the failure arises. Many are old failures that agents make faster and quieter. ? = open question.</p></div>
-    <div><p class="hint"><b>Defences</b> are the author's working practice; none has been tested in a study yet.</p>
+    <div><p class="hint"><b>Defences</b> come from the author's working practice. Test them in your own setting.</p>
     <p class="hint">One person's working map, incomplete and not an ELIXIR guideline. Numbered references are listed below the wall.</p></div>`;
 }
 
@@ -554,6 +562,9 @@ function fit(){
   canvas.style.transform = `scale(${scale})`;
   canvas.style.left = Math.max(0, (window.innerWidth - 1600 * scale) / 2) + 'px';
   stage.style.height = (900 * scale) + 'px';
+  // Wide fallback fonts can wrap a fourth row of defences into the caption's space.
+  strip.classList.remove('compact');
+  if (cap.offsetHeight < 150) strip.classList.add('compact');
   fitCaption();
   const sel = byId[state.sel];
   drawLines(sel, defById[state.def], twinsOf(sel));
