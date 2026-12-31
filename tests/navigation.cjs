@@ -27,6 +27,44 @@ async function selected(page, id, cards) {
   const top = cards ? (await page.locator('.cardbar').boundingBox()).height : 0;
   assert(position.y >= top - 1 && position.y + position.height <= page.viewportSize().height + 1, id + ' is off screen');
   assert.equal(new URL(page.url()).hash, '#' + id);
+  if (!cards) {
+    const clipped = await page.locator('#cap').evaluate(cap => {
+      const bounds = cap.getBoundingClientRect();
+      return [...cap.querySelectorAll('*')].some(element => {
+        const r = element.getBoundingClientRect();
+        return r.height && (r.bottom > bounds.bottom + 1 || r.right > bounds.right + 1);
+      });
+    });
+    assert(!clipped, id + ' is clipped in the poster caption');
+  }
+}
+
+async function voting(page) {
+  const fmt = n => n.toLocaleString('en-US');
+  await page.locator('#votes summary').click();
+  for (const [stage, total, positive, majority, kept] of [
+    ['abstract', 8340, 1407, 1023, 601], ['full', 647, 261, 344, 219]
+  ]) {
+    await page.click('#' + stage);
+    const rows = await page.locator('#rows tr').evaluateAll(nodes =>
+      nodes.map(tr => [...tr.cells].slice(0, 3).map(c => Number(c.textContent.replaceAll(',', '')))));
+    assert.deepEqual(rows.map(r => r[0]), [0,1,2,3,4,5,6,7,8,9]);
+    const sum = (start, col) => rows.slice(start).reduce((s, row) => s + row[col], 0);
+    assert.deepEqual([sum(0,1), sum(0,2), sum(5,1), sum(5,2)], [total, positive, majority, kept]);
+    for (let k = 1; k <= 9; k++) {
+      await page.selectOption('#cut', String(k));
+      const retained = sum(k,2), workload = sum(k,1);
+      assert.deepEqual(await page.locator('.stats strong').allTextContents(),
+        [retained, positive - retained - rows[0][2], rows[0][2]].map(fmt));
+      assert((await page.textContent('#workload')).includes(fmt(workload) + ' of ' + fmt(total)));
+      if (k !== 5) {
+        const suffix = k < 5 ? ' more' : ' fewer';
+        assert((await page.textContent('#delta')).includes(fmt(Math.abs(workload - majority)) + suffix));
+        assert((await page.textContent('#detail')).includes(fmt(Math.abs(retained - kept)) + suffix));
+      }
+      assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+    }
+  }
 }
 
 (async () => {
@@ -52,6 +90,17 @@ async function selected(page, id, cards) {
         await settled(page);
         await selected(page, id, cards);
         assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), true, id);
+      }
+      for (const [id, hash] of [['E7', ''], ['E8', '#copies'], ['H4', '#work']]) {
+        await page.goto(atlas + '#' + id);
+        await settled(page);
+        await page.click((cards ? '.mcard' : '#cap') + ' a[href^="votes.html"]');
+        await page.waitForURL(file('votes.html') + hash);
+        if (hash) assert(await page.locator(hash).isVisible());
+        else await voting(page);
+        await page.goBack();
+        await settled(page);
+        await selected(page, id, cards);
       }
     }
 
@@ -121,6 +170,6 @@ async function selected(page, id, cards) {
       assert.equal(await page.locator('.mcard.expanded').count(), 0);
     }
     assert.deepEqual(errors, []);
-    console.log(engine, ids.length, 'risks and defences passed in both layouts, including navigation, Back, references and keyboard checks.');
+    console.log(engine, ids.length, 'risks and defences and all 18 voting settings passed in both layouts, including navigation, Back, references and keyboard checks.');
   } finally { await browser.close(); }
 })().catch(err => { console.error(err); process.exitCode = 1; });

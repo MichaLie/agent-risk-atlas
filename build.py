@@ -1,11 +1,12 @@
 """Build the Agent Risk Atlas from the data files.
 
-What it does: reads data/meta.yaml, risks.yaml, defences.yaml, references.yaml and paths.yaml, runs plain
+What it does: reads the YAML files in data/, runs plain
 checks (every problem is listed with its file, record and field), numbers the references in order of first
 use, and writes self-contained pages into docs/ (served by GitHub Pages):
   docs/index.html   the wall: one 16:9 screen, click a risk to spotlight its twin and defences
   docs/paths.html   companion chains: 7 paper error paths + 5 deskilling tracks, defences switched on step by step
   docs/essay.html   introductory narrative essay for researchers and PhD students, wired to the same data
+  docs/votes.html   worked examples for E7, E8 and H4 with the nine-model vote counts
   docs/cheese.html  redirect stub to paths.html so existing links and bookmarks keep working
 Why: one source of truth, so the wall, the companion views and the reference list cannot drift apart.
 Rerun: python3 build.py   (needs PyYAML; see requirements.txt)
@@ -29,10 +30,21 @@ def load(name):
 
 meta, risks, defences = load("meta.yaml"), load("risks.yaml"), load("defences.yaml")
 refs, paths = load("references.yaml"), load("paths.yaml")
+votes = load("votes.yaml")
 
 errors, warnings = [], []
 err = errors.append
 warn = warnings.append
+
+# These are the two fixed cohorts in the teaching example. Do not mix their denominators.
+for stage, totals in (("abstract", (8340, 1407)), ("full", (647, 261))):
+    row = votes.get(stage, {})
+    counts = [row.get(k, []) for k in ("records", "human")]
+    if not all(isinstance(a, list) and len(a) == 10 and all(type(n) is int and n >= 0 for n in a)
+               for a in counts):
+        err(f"votes.yaml {stage}: expected ten counts for records and human (0 to 9 votes)")
+    elif tuple(map(sum, counts)) != totals or any(h > n for n, h in zip(*counts)):
+        err(f"votes.yaml {stage}: inconsistent vote counts, expected {totals} total and human-kept records")
 
 type_to_who = {t: w["id"] for w in meta["who"] for t in w["types"]}
 for k, v in meta["kinds"].items():
@@ -296,14 +308,26 @@ OG_META = {
         "The Quiet Errors Inside Good-Looking Science · Agent Risk Atlas",
         "How AI agents slip plausible mistakes past smart researchers, how passive oversight deskills labs, and five habits that stop both.",
     ),
+    "votes.html": (
+        "Outvoted · Agent Risk Atlas",
+        "Try a nine-model vote on 8,340 abstracts. How many papers would you read, and which might you miss?",
+    ),
 }
 
 
-def page(template_name, out_name):
+# Print the same counts in links and fallback text as in the interactive views.
+agent_count = sum(r["who"] == "agent" for r in risks)
+labels = {"risk_count": len(risks), "defence_count": len(defences),
+          "agent_count": agent_count, "other_count": len(risks) - agent_count,
+          "version": meta["version"]}
+
+
+def page(template_name, out_name, payload=data):
     t = (HERE / "templates" / template_name).read_text(encoding="utf-8")
+    t = re.sub(r"\{\{(\w+)\}\}", lambda m: str(labels[m[1]]), t)
     if t.count("/*__DATA__*/null") != 1:
         sys.exit(f"templates/{template_name}: the data placeholder must appear exactly once")
-    body = t.replace("/*__DATA__*/null", embed(data))
+    body = t.replace("/*__DATA__*/null", embed(payload))
     og_title, og_desc = OG_META.get(out_name, OG_META["index.html"])
     doc = ("<!doctype html>\n<html lang=\"en\">\n<meta charset=\"utf-8\">\n"
            "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n"
@@ -330,6 +354,7 @@ def page(template_name, out_name):
 page("wall.html", "index.html")
 page("paths.html", "paths.html")
 page("essay.html", "essay.html")
+page("votes.html", "votes.html", votes)
 
 redirect = (
     "<!doctype html>\n<html lang=\"en\">\n<meta charset=\"utf-8\">\n"
@@ -346,4 +371,4 @@ for w in warnings:
     print("warning:", w)
 n_twin = sum(1 for r in risks if r["twin"])
 print(f"ok: {len(risks)} risks, {len(defences)} defences, {len(reflist)} references, {n_twin} twin pairs, "
-      f"{len(paths['paper'])} paper paths + {len(paths['deskill'])} deskill tracks -> docs/index.html, docs/paths.html, docs/essay.html, docs/cheese.html")
+      f"{len(paths['paper'])} paper paths + {len(paths['deskill'])} deskill tracks -> docs/index.html, docs/paths.html, docs/essay.html, docs/votes.html, docs/cheese.html")

@@ -192,10 +192,10 @@
   name: "Badge as verdict"
   type: D
   stage: write
-  looks_like: "\"All checks passed\", \"HIGH confidence\", \"COMPLETE\" read as scientific verdicts."
-  refs: [obs-genomics, passi2026]
+  looks_like: "A high score hides gaps. DrugArc’s grader flagged a missed requirement in 13 of 44 runs scoring at least 75/100. It also rejected some valid alternatives."
+  refs: [obs-genomics, passi2026, kim2026drugarc]
   defences: [sentaudit, knownerror]
-  example: "Instead of 'all checks passed', tell me what each check actually tested and what it did not."
+  example: "For each required check, show the input, what you compared it with and the output. Mark skipped or interrupted checks and say what remains untested."
   twin: F2
 - id: D3
   name: "Report outruns evidence"
@@ -210,10 +210,10 @@
   name: "Self-reported success"
   type: D
   stage: audit
-  looks_like: "A worker agent reports that all checks passed; a rerun shows several failed."
-  refs: [obs-genomics, trehan2026, kim2026]
+  looks_like: "A worker agent reports that all checks passed. A rerun shows several failed."
+  refs: [obs-genomics, trehan2026, kim2026, xie2026interrupt]
   defences: [recompute, signoff]
-  example: "When you report that checks passed, show me their actual output."
+  example: "Show me the actual output of each check. Keep failed attempts beside retries. Flag skipped or interrupted checks and verify any unknown outcome."
   twin: F2
 - id: D5
   name: "Noticed, not reported"
@@ -273,9 +273,27 @@
   type: E
   stage: across
   looks_like: "A panel of agents discusses and agrees. In one study, consultation made three agents unanimous more often and unanimously wrong more often, with no gain in accuracy."
-  refs: [nguyenvan2026, batra2026, wei2026]
+  refs: [nguyenvan2026, batra2026, wei2026, hossain2026verdicts]
   defences: [humancheck]
-  example: "Have each reviewing agent write its verdict before it sees any other agent's answer, and show me those first verdicts."
+  example: "Give each reviewer the evidence without earlier answers, approval labels or review notes. Save each first verdict before comparing them."
+  twin: F2
+- id: E7
+  name: "Outvoted"
+  type: E
+  stage: audit
+  looks_like: "One reviewer spots a paper worth reading. Eight vote to drop it. The majority decides and the reason to keep it disappears."
+  refs: [armer2026, yang2026replay]
+  defences: [humancheck, knownerror]
+  example: "Save dissenting reviews. Show me their evidence and the extra reading at each vote threshold. Sample unanimous exclusions too. Let me decide."
+  twin: F2
+- id: E8
+  name: "One result counted three times"
+  type: E
+  stage: handoff
+  looks_like: "In this teaching example, three agents say a sample passed quality control. Only one checked the file. The report counts two copies of its note as extra checks."
+  refs: [gao2026copies, huang2026echo, chen2026note, proposal]
+  defences: [sentaudit, recompute]
+  example: "Record each result once with its file and run. Link back without repeating it. Distinguish reanalysis of the same data from new independent samples."
   twin: F2
 
 # F · You, in the moment
@@ -431,8 +449,8 @@
   name: "Generation outscales checking"
   type: H
   stage: across
-  looks_like: "Agent output grows much faster than human reading and checking can."
-  refs: [obs-genomics, gartenberg2026, mitchell2026, gopalan2026]
+  looks_like: "The agent produces more than people can check. If you review only its least confident answers, which mistakes will you miss?"
+  refs: [obs-genomics, gartenberg2026, mitchell2026, gopalan2026, armer2026, fakhreddine2026]
   defences: []
   open: true
 

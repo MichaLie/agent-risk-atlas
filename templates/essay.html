@@ -708,7 +708,7 @@ footer.foot {
 </style>
 
 <nav class="topbar" aria-label="Site navigation">
-  <a href="index.html">← Agent Risk Atlas <span class="brand-sub" id="nav-counts">(54 risks · 25 defences)</span></a>
+  <a href="index.html">← Agent Risk Atlas <span class="brand-sub" id="nav-counts">({{risk_count}} risks · {{defence_count}} defences)</span></a>
   <div class="right-links">
     <a href="paths.html#paper">7 Paper Paths</a>
     <a href="paths.html#deskill">5 Deskilling Tracks</a>
@@ -810,7 +810,7 @@ footer.foot {
   <span class="sec-kicker">02 · Paired Failure Modes</span>
   <h2 id="2-human-twins">Every Agent Error Has a Human Twin</h2>
 
-  <p>Catalogues of AI failure usually stop at the model. When I mapped the failures I was seeing in real projects and workshops into the <a href="index.html"><strong>Agent Risk Atlas</strong></a> — <span id="risk-total">54</span> risks across the research loop from literature search to hand-off — only <span id="agent-risk-count">25</span> in the top row belonged to the agent. The other <span id="human-risk-count">29</span> across five rows belonged to the checking setup, to us in the moment, to us over time, to our teams, and to data governance.</p>
+  <p>Catalogues of AI failure usually stop at the model. When I mapped the failures I was seeing in real projects and workshops into the <a href="index.html"><strong>Agent Risk Atlas</strong></a> — <span id="risk-total">{{risk_count}}</span> risks across the research loop from literature search to hand-off — only <span id="agent-risk-count">{{agent_count}}</span> in the top row belonged to the agent. The other <span id="human-risk-count">{{other_count}}</span> across five rows belonged to the checking setup, to us in the moment, to us over time, to our teams, and to data governance.</p>
 
   <p>Behind almost every mistake that survives into a draft sits a specific pair: an agent slip matched with a normal human reflex. Three reflexes do most of the damage:</p>
 
@@ -822,7 +822,7 @@ footer.foot {
 
   <figure class="twins-fig" aria-label="Risk distribution across rows and example twin pairs">
     <div class="fig-label">
-      <span id="row-headline">54 mapped risks across 6 rows — only 25 sit inside the agent</span>
+      <span id="row-headline">{{risk_count}} mapped risks across 6 rows — only {{agent_count}} sit inside the agent</span>
       <a href="index.html">Click any pair on the Wall →</a>
     </div>
     <div class="prop-bar" id="rowbar" aria-hidden="true"></div>
@@ -950,9 +950,9 @@ footer.foot {
 
   <div class="explore-box">
     <h3>Explore the Agent Risk Atlas</h3>
-    <p>Click any of the 54 risks on the wall to spotlight the human reflex that lets it through, the defences that block it, and plain-language instructions you can adapt for your own setup — or report a failure mode missing from the map.</p>
+    <p>Explore {{risk_count}} risks on the wall. Choose one to see the human reflexes that can let it through, the proposed defences and examples of what to ask your agent.</p>
     <div class="explore-btns">
-      <a class="ebtn main" href="index.html">Open the 54-risk Atlas →</a>
+      <a class="ebtn main" href="index.html">Open the {{risk_count}}-risk Atlas →</a>
       <a class="ebtn" href="paths.html#paper">7 ways errors reach print →</a>
       <a class="ebtn" href="paths.html#deskill">5 deskilling tracks →</a>
       <a class="ebtn" href="https://github.com/MichaLie/agent-risk-atlas/issues/new" target="_blank" rel="noopener">Report a missing risk</a>
@@ -983,7 +983,6 @@ const REF_BY_KEY = Object.fromEntries(DATA.refs.map(r => [r.key, r]));
 
 document.getElementById('author-line').textContent = `${M.author} & Gemini`;
 document.getElementById('meta-line').textContent = `${M.date} · ~10 min read`;
-document.getElementById('nav-counts').textContent = `(${DATA.risks.length} risks · ${DATA.defences.length} defences)`;
 
 /* Dynamic row breakdown bar so counts always match data/risks.yaml */
 const rowCols = {
@@ -997,11 +996,6 @@ const rowCols = {
 const counts = Object.fromEntries(M.who.map(w => [w.id, 0]));
 DATA.risks.forEach(r => { if (counts[r.id] !== undefined || counts[r.who] !== undefined) counts[r.who]++; });
 
-document.getElementById('risk-total').textContent = DATA.risks.length;
-document.getElementById('agent-risk-count').textContent = counts.agent;
-document.getElementById('human-risk-count').textContent = DATA.risks.length - counts.agent;
-document.getElementById('row-headline').textContent =
-  `${DATA.risks.length} mapped risks across ${M.who.length} rows — only ${counts.agent} sit inside the agent`;
 document.getElementById('rowbar').innerHTML = M.who.map(w =>
   `<div style="flex:${counts[w.id]};background:${rowCols[w.id]}" title="${esc(w.label)}: ${counts[w.id]}"></div>`
 ).join('');

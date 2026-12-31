@@ -1,6 +1,6 @@
 # Reference list. The build numbers these in order of first use, so never write numbers yourself.
 # kind: source (a published work; give url) · observation (the author's first-hand observation) · proposal (reasoned, not yet observed or measured)
-# Every source below was checked against Crossref, arXiv or the publisher's page between 7 Nov and 25 Dec 2026.
+# Every source below was checked against Crossref, arXiv or the publisher's page between 7 Nov and 31 Dec 2026.
 
 obs-practice: {kind: observation, text: "Author's observation from building agentic research workflows, 2023–2026."}
 obs-genomics: {kind: observation, text: "Author's observation in a multi-agent genomics project (autonomous AI researcher plus orchestrator agent), 2026."}
@@ -108,3 +108,13 @@ wei2026: {kind: source, text: "Wei Y, et al. Second opinions or echoes? Measurin
 alizadeh2026: {kind: source, text: "Alizadeh M, et al. Evaluating human intervention to mitigate methodological homogenization in AI-assisted research. arXiv:2612.13140 (2026, preprint).", url: "https://arxiv.org/abs/2612.13140"}
 
 metr2026: {kind: source, text: "Rein D, Cooper Stickland A, Wijk H. Independent assessment of Anthropic's agent control and monitoring systems. METR report, 22 Dec 2026.", url: "https://metr.org/blog/2026-12-22-anthropic-control-assessment/"}
+
+armer2026: {kind: source, text: "Armer C, et al. Correctness signals enable scalable human verification for AI-driven science. bioRxiv (2026, preprint).", url: "https://doi.org/10.64898/2026.12.15.774295"}
+yang2026replay: {kind: source, text: "Yang S, Wang J. Numerical replay and majority voting in language-model review of structural calculation reports. arXiv:2612.06170 (2026, preprint).", url: "https://arxiv.org/abs/2612.06170"}
+gao2026copies: {kind: source, text: "Gao J, et al. LLM aggregators count copies where they should count sources. arXiv:2612.15557 (2026, preprint).", url: "https://arxiv.org/abs/2612.15557"}
+huang2026echo: {kind: source, text: "Huang E, et al. More agents, more echo: why LLM multi-agent systems overlook what only one agent knows. arXiv:2612.24280 (2026, preprint).", url: "https://arxiv.org/abs/2612.24280"}
+chen2026note: {kind: source, text: "Chen C, et al. Noted, not checked: a colleague's answer can end an LLM agent's search for evidence. arXiv:2612.43858 (2026, preprint).", url: "https://arxiv.org/abs/2612.43858"}
+kim2026drugarc: {kind: source, text: "Kim R, Jung E, Lee S. DrugArc: evaluating AI agents from scientific investigation to drug development decisions. arXiv:2612.46573 (2026, preprint).", url: "https://arxiv.org/abs/2612.46573"}
+xie2026interrupt: {kind: source, text: "Xie S, et al. Tell only what you know: an empirical study of how coding-agent harnesses report interrupted tool calls. arXiv:2612.46686 (2026, preprint).", url: "https://arxiv.org/abs/2612.46686"}
+hossain2026verdicts: {kind: source, text: "Hossain N, Kabir MF. “No errors found”: review verdicts shift the threshold at which large language models flag medical errors. arXiv:2612.48673 (2026, preprint).", url: "https://arxiv.org/abs/2612.48673"}
+fakhreddine2026: {kind: source, text: "Fakhreddine A. Audit starvation: when budget-constrained oversight of LLM agents neglects violation types, and what fixes it. arXiv:2612.41276 (2026, preprint).", url: "https://arxiv.org/abs/2612.41276"}
